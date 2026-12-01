@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>결제 실패 - 무등산호랭이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@700;800&family=Song+Myung&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="app" style="min-height:auto">
+<div class="top-ui" style="position:static;padding:12px"><a class="brand" href="index.html" style="text-decoration:none">🐯 무등산호랭이</a></div>
+<div class="sky" id="sky" style="height:420px"></div>
+<div class="stage"><img class="dosa" id="dosa" src="img/comfort.webp" alt="무등산호랭이 영성쌤"></div>
+<section class="scroll"><p class="line" id="line"></p><div class="ctl" id="ctl"><a class="btn main" href="index.html" style="display:grid;place-items:center;text-decoration:none">다시 해 보기</a></div></section></div>
+<footer id="foot"></footer>
+<script src="common.js"></script>
+<script src="footer.js"></script>
+<script>{const q=new URLSearchParams(location.search);document.getElementById('line').textContent='괜찮네, 괜찮아. 결제가 끝나지 않았을 뿐, 돈은 빠져나가지 않았네. ('+(q.get('message')||'결제가 취소되었거나 오류가 생겼어요')+')'}</script>
+</body>
+</html>

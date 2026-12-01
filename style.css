@@ -1,0 +1,104 @@
+/* VOICE: 무등산 밤, 호랭이 도사가 마주 앉아 껄껄 웃으며 사주를 풀어 주는 대화 — 50대도 편히 읽는 큰 글씨
+   IDEA: 밤 점집 무대 — 달 뜬 무등산 능선 앞에 도사가 서고, 아래엔 한지 두루마리 말풍선
+   PICTURE: 상황마다 표정이 바뀌는 도사(스티커 12종), 붓으로 써지는 노란 부적 네 기둥, 웹툰 컷
+   COLOUR and TYPE: 밤 남색 #0e1830 · 한지 #f6ead0 · 주사 #b3261e · 금 #e0b04a; 붓글씨 Nanum Brush Script·Song Myung + Gowun Batang
+   LAYOUT: 한 화면 한 장면 — 위 무대(도사), 아래 두루마리(대사+입력) */
+:root{--night:#0e1830;--night2:#1b2a52;--paper:#f6ead0;--paper2:#efdcb4;--ink:#1c1410;--red:#b3261e;--gold:#e0b04a;--fu:#ecc64c;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--night);color:var(--ink);font:19px/1.7 "Gowun Batang",serif;overflow-x:clip}
+button,input,select{font:inherit}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;position:relative;background:radial-gradient(120% 70% at 50% 0,var(--night2),var(--night) 70%)}
+.sky{position:absolute;inset:0 0 auto 0;height:58vh;max-height:560px;pointer-events:none;overflow:hidden}
+.sky svg{width:100%;height:100%;display:block}
+.top-ui{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.brand{font-family:"Song Myung",serif;color:var(--gold);font-size:16px;border:1px solid #e0b04a88;padding:3px 12px;background:#0e183099}
+.snd{width:46px;height:46px;border-radius:50%;border:1px solid #e0b04a88;background:#0e1830aa;color:var(--gold);font-size:20px;cursor:pointer}
+.stage{position:relative;height:46vh;min-height:300px;max-height:460px;display:flex;align-items:flex-end;justify-content:center;z-index:2}
+.dosa{max-height:100%;max-width:92%;filter:drop-shadow(0 10px 24px #0008);transform-origin:50% 100%}
+.dosa.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.9) translateY(10px);opacity:.4}100%{transform:none;opacity:1}}
+.scroll{position:relative;z-index:3;margin:-26px 12px 0;background:linear-gradient(var(--paper),var(--paper2));border-radius:6px;padding:22px 20px 20px;box-shadow:0 -2px 0 #fff6 inset,0 12px 30px #0007;border-top:5px solid var(--red);flex:1 0 auto;margin-bottom:16px}
+.scroll::before{content:"무등산호랭이 영성쌤";position:absolute;top:-19px;left:16px;background:var(--red);color:#fff3d6;font-family:"Song Myung",serif;font-size:16px;padding:2px 14px;border-radius:3px}
+.line{font-size:21px;min-height:3.4em;margin:0;white-space:pre-line}
+.line b{color:var(--red)}
+.tap{display:block;margin:8px 0 0 auto;background:none;border:0;color:#7a5a2e;font-size:16px;min-height:44px;cursor:pointer;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.ctl{margin-top:12px;display:grid;gap:10px}
+.ctl input,.ctl select{width:100%;font-size:20px;min-height:56px;padding:10px 14px;border:1px solid #c9ad74;border-bottom:3px solid var(--ink);border-radius:4px;background:#fffaf0;color:var(--ink)}
+.ctl .row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+.btn{min-height:58px;border-radius:4px;border:2px solid var(--ink);background:#fffaf0;color:var(--ink);font-weight:700;font-size:19px;cursor:pointer;padding:6px 12px}
+.btn.main{background:var(--red);color:#fff3d6;border:0;font-family:"Song Myung",serif;font-size:23px;box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 5px #f1c98a}
+.btn:focus-visible,input:focus,select:focus{outline:3px solid var(--gold);outline-offset:2px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.err{color:var(--red);font-weight:700;margin:0;min-height:1em;font-size:16px}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.pl{background:linear-gradient(180deg,#f2d264,var(--fu) 60%,#dcae33);color:var(--red);text-align:center;padding:8px 2px 10px;border:2px solid var(--red);box-shadow:inset 0 0 0 3px var(--fu),inset 0 0 0 4px var(--red),0 5px 12px #0003;opacity:0}
+.pl.in{animation:brush .7s ease forwards}
+@keyframes brush{0%{opacity:0;clip-path:inset(0 0 100% 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+.pl.me{box-shadow:inset 0 0 0 3px var(--fu),inset 0 0 0 4px var(--red),0 0 0 3px var(--ink),0 8px 18px #0005}
+.pl small{display:block;font-family:"Song Myung",serif;font-size:14px;color:#7a1b14}
+.gz{display:block;font-family:"Song Myung",serif;font-size:clamp(32px,9vw,46px);line-height:1.1}
+.hg{display:block;font-size:13px;font-weight:700;color:#5a1712}
+.bars{display:grid;gap:6px;margin-top:6px}
+.bar{display:grid;grid-template-columns:3.4em minmax(0,1fr) 1.6em;gap:8px;align-items:center;font-weight:700;font-size:17px}
+.bar i{display:block;height:14px;background:#e3cfa0;border-radius:2px}.bar i b{display:block;height:100%;border-radius:2px;transition:width .8s}
+.cut{position:relative;background:#fffdf7;border:4px solid var(--ink);transform:rotate(-1.2deg);overflow:hidden;height:250px;margin:4px 0;background-image:radial-gradient(#0000001a 1.2px,transparent 1.4px);background-size:9px 9px}
+.cut img{position:absolute;right:-6px;bottom:0;height:96%}
+.cut .sfx{position:absolute;left:14px;top:8px;font-family:"Nanum Brush Script",cursive;font-size:64px;line-height:.9;color:var(--red);transform:rotate(-8deg);text-shadow:3px 3px 0 #fff,-2px -2px 0 #fff}
+.cut .bub{position:absolute;left:12px;bottom:14px;max-width:58%;background:#fff;border:3px solid var(--ink);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;padding:14px 16px;font-size:17px;font-weight:700;text-align:center}
+.seal{border:2px solid var(--red);background:#fffaf0;padding:16px;text-align:center}
+.stamp{display:inline-grid;place-items:center;width:56px;height:56px;border:3px solid var(--red);color:var(--red);font-family:"Song Myung",serif;font-size:26px;transform:rotate(6deg)}
+.prod{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:16px;margin:10px 0;text-align:left}.prod dt{font-weight:700;color:var(--red)}.prod dd{margin:0}
+.note{font-size:14px;color:#6b5838;margin:10px 0 0;text-align:center}
+.card{background:#fffaf0;border:1px solid #d6bf8e;padding:12px 14px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center}
+.card img{width:76px;height:76px;object-fit:cover;object-position:50% 15%;border-radius:50%;border:2px solid var(--red);background:var(--night2)}
+.card h3{font-family:"Song Myung",serif;font-weight:400;color:var(--red);font-size:21px;margin:0}.card p{margin:2px 0 0;font-size:18px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
+.modal.on{display:flex}.modal>div{background:var(--paper);border-top:5px solid var(--red);padding:20px;width:min(520px,100%);max-height:92vh;overflow:auto}
+.modal h2{font-family:"Song Myung",serif;font-weight:400;margin:0 0 6px;text-align:center}
+#payment-method,#agreement{background:#fff;border-radius:6px;margin-top:10px}
+.link{background:none;border:0;text-decoration:underline;color:#6b5838;min-height:44px;width:100%;cursor:pointer}
+footer{background:#070c18;color:#a9a08a;font-size:13px;line-height:1.8;padding:22px 18px 34px}
+footer a{color:var(--gold);margin-right:12px;display:inline-block;min-height:30px}footer b{color:#f1e3c4}
+.intro{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px 7vh;text-align:center;background:linear-gradient(#0e183000 30%,#0e1830ee 70%)}
+.intro h1{font-family:"Nanum Brush Script",cursive;font-weight:400;color:#fff3d6;font-size:clamp(68px,18vw,110px);line-height:.9;margin:0;text-shadow:0 0 28px #ffb86a88}
+.intro small{font-family:"Song Myung",serif;color:var(--gold);letter-spacing:.2em;font-size:17px}
+.intro p{color:#e3d6b6;margin:10px 0 18px}
+.intro .btn{width:min(360px,100%)}
+.doc{background:var(--paper);margin:14px;padding:20px}.doc h2{font-family:"Song Myung",serif;font-weight:400;text-align:center}.doc h3{font-family:"Song Myung",serif;font-weight:400;color:var(--red);font-size:21px;margin:20px 0 4px}.doc p,.doc li{font-size:17px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pl{opacity:1}}
+.tap[hidden]{display:none}
+.intro{background:linear-gradient(#0e183000 25%,#0e1830f2 52%,#0e1830 70%)}
+/* 도사 대사: 붓글씨체 */
+.line{font-family:"Nanum Brush Script",cursive;font-size:clamp(30px,8vw,36px);line-height:1.3;letter-spacing:.01em;color:#1a120d;min-height:3.2em}
+.line b{font-weight:400;color:var(--red)}
+.scroll::before{font-family:"Nanum Brush Script",cursive;font-size:22px;padding:0 14px}
+.card p{font-family:"Nanum Brush Script",cursive;font-size:27px;line-height:1.3}
+.cut .bub{font-family:"Nanum Brush Script",cursive;font-size:24px;font-weight:400;line-height:1.15}
+/* 도사 대사: 나눔명조 (최종 선택) */
+.line{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:clamp(22px,6vw,25px);line-height:1.6;letter-spacing:-.01em;min-height:3.4em}
+.line b{font-weight:800}
+.scroll::before{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:16px;padding:2px 14px}
+.card p{font-family:"Nanum Myeongjo",serif;font-weight:700;font-size:19px;line-height:1.6}
+.cut .bub{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:17px;line-height:1.35}
+.line,.card p,.cut .bub,.doc p{word-break:keep-all}
+.tipbox{background:#fffaf0;border:2px dashed var(--red);padding:12px 14px;display:grid;gap:4px}
+.tipbox b{font-family:"Nanum Myeongjo",serif;font-weight:800;color:var(--red);font-size:19px}.tipbox span{font-size:17px;word-break:keep-all}
+.mons{display:grid;gap:10px;background:#fffaf0;border:1px solid #d6bf8e;padding:12px 14px}
+.mons b{display:block;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:17px;margin-bottom:4px}
+.mg,.mb{display:inline-block;margin:0 6px 6px 0;padding:4px 12px;border-radius:99px;font-weight:700;font-size:17px;white-space:nowrap}
+.mg{background:#f2d264;color:#5a1712;border:1px solid #c99a3c}.mb{background:#f6d6d2;color:var(--red);border:1px solid var(--red)}
+.legend{font-family:"Nanum Myeongjo",serif;font-weight:700;line-height:1.7;word-break:keep-all}.legend b{color:var(--gold)}
+.sealt{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:21px;line-height:1.45;margin:8px 0 6px}.sealt b{color:var(--red)}
+.inside{list-style:none;margin:8px 0;padding:0;text-align:left;display:grid;gap:6px}
+.inside li{background:#f6ead0;padding:6px 10px;font-size:16px;word-break:keep-all;filter:none}
+.inside li b{color:var(--red);font-family:"Nanum Myeongjo",serif;font-weight:800;margin-right:6px}
+.intro{background:linear-gradient(#0e183000 22%,#0e1830f5 40%,#0e1830 50%)}
+.intro .legend{font-size:17px;margin:12px 0 18px}
+.ghn{margin:10px 0 2px;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:17px;color:var(--red)}
+.score{display:grid;justify-items:center;gap:6px;padding:8px 0}
+.ring{--p:0;width:170px;height:170px;border-radius:50%;display:grid;place-items:center;align-content:center;background:radial-gradient(closest-side,#fffaf0 78%,transparent 80%),conic-gradient(var(--red) calc(var(--p)*1%),#e3cfa0 0)}
+.ring b{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:56px;line-height:1;color:var(--red)}.ring small{font-size:16px;font-weight:700}
+.grade{margin:0;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:24px;color:var(--ink)}
+.pillars.sm{margin-top:2px}.pillars.sm .gz{font-size:clamp(24px,6.5vw,32px)}.pillars.sm .pl{padding:4px 2px 6px}.pillars.sm small,.pillars.sm .hg{font-size:12px}

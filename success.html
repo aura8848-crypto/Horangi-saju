@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>봉인 해제 - 무등산호랭이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@700;800&family=Song+Myung&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="app" style="min-height:auto">
+<div class="top-ui" style="position:static;padding:12px"><a class="brand" href="index.html" style="text-decoration:none">🐯 무등산호랭이</a><button class="snd" id="snd" type="button"></button></div>
+<div class="sky" id="sky" style="height:420px"></div>
+<div class="stage"><img class="dosa" id="dosa" src="img/meditate.webp" alt="무등산호랭이 영성쌤"></div>
+<section class="scroll"><p class="line" id="line">복채를 확인하고 있네… 잠시만 기다리게.</p><div class="ctl" id="ctl"></div></section></div>
+<footer id="foot"></footer>
+<script src="common.js"></script>
+<script src="footer.js"></script>
+<script>
+{
+const q=new URLSearchParams(location.search),$=i=>document.getElementById(i);
+const gh=q.get('p')==='gh';
+let st={};try{st=JSON.parse(sessionStorage.getItem(gh?'hr-gh':'hr-saju')||'{}')}catch(e){}
+let body,KEYS,hello;
+if(gh){
+  const biz=st.type==='biz',TN={lover:'연인',couple:'부부',biz:'사업파트너'}[st.type]||'';
+  body={product:'gh',type:st.type,a:(st.a||[]).join(','),b:(st.b||[]).join(',')};
+  KEYS=biz?[['love','함께 일하는 방식','cheer'],['fight','금이 가는 지점','warn'],['life','돈·운영 궁합','think'],['tip','함께 번창하는 비방','fight'],['months','2027 좋은 달','bless']]
+         :[['love','두 사람의 사랑 방식','warm'],['fight','다툼이 생기는 지점','warn'],['life','생활 궁합','think'],['tip','오래가는 비방','cheer'],['months','2027 좋은 달','bless']];
+  hello=(st.an||'자네')+'님과 '+(st.bn||'상대')+'님, 복채 잘 받았네! '+TN+' 궁합의 봉인을 풀어 주지.';
+}else{
+  body={product:'saju',stem:q.get('s')};
+  KEYS=[['money','재물운 財','cheer'],['work','일·사업운 業','fight'],['love','인연운 緣','warm'],['health','건강운 康','warn'],['tip','2027 행운 비방','bless']];
+  if(st.concern&&st.concern!=='all'){KEYS.sort((x,y)=>(y[0]===st.concern)-(x[0]===st.concern))}
+  hello=(st.nm||'손님')+', 복채 잘 받았네! 자, 봉인을 풀어 주지.';
+}
+body.paymentKey=q.get('paymentKey');body.orderId=q.get('orderId');body.amount=q.get('amount');
+fetch('/api/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+.then(r=>r.json().then(j=>({ok:r.ok,j})))
+.then(({ok,j})=>{
+  if(!ok)throw new Error(j.message);
+  SFX('gong');$('dosa').src=FACE.bless;$('line').textContent=hello;
+  const box=$('ctl');box.innerHTML='';
+  KEYS.forEach(([k,title,f])=>{const c=document.createElement('div');c.className='card';c.innerHTML='<img alt="" src="'+FACE[f]+'"><div><h3></h3><p></p></div>';c.querySelector('h3').textContent=title;c.querySelector('p').textContent=j.detail[k];box.appendChild(c)});
+  const end=document.createElement('p');end.className='note';end.textContent='명리학을 바탕으로 한 참고용 콘텐츠이며, 미래나 관계를 단정하거나 보장하지 않습니다.';box.appendChild(end);
+  if(j.receipt){const a=document.createElement('a');a.href=j.receipt;a.className='link';a.style.display='block';a.style.textAlign='center';a.textContent='영수증 보기';box.appendChild(a)}
+})
+.catch(e=>{$('dosa').src=FACE.comfort;$('line').textContent='이런, 복채 확인이 잘 안 됐구먼. '+(e.message||'')+' 결제가 됐는데 풀이가 안 보이면 아래 고객문의로 연락 주게. 바로 도와주겠네.'});
+}
+</script>
+</body>
+</html>

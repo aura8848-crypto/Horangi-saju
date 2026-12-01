@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>무등산호랭이 2027 신년운세</title>
+<meta name="description" content="무등산호랭이 영성쌤가 직접 풀어 주는 2027 정미년 신년운세 - 생년월일로 보는 사주">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@700;800&family=Song+Myung&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="https://js.tosspayments.com/v2/standard"></script>
+</head>
+<body>
+<div class="app">
+  <div class="sky" id="sky"></div>
+  <div class="top-ui"><span class="brand">🐯 무등산호랭이</span><button class="snd" id="snd" type="button"></button></div>
+
+  <div class="intro" id="intro">
+    <small>二〇二七 丁未年</small>
+    <h1>신년운세</h1>
+    <p class="legend">중국 상산(商山)에서 50년 명리학·관상·풍수지리<br>음양오행학·자미두수·역경을 닦고<br>무등산에 터를 잡은 지 스무 해,<br><b>무등산호랭이 영성쌤</b>이 자네의 새해 운을 짚어 드립니다</p>
+    <button class="btn main" id="enter" type="button">영성쌤 뵈러 가기</button>
+    <p class="note" style="color:#a9a08a">🔔 소리가 나요 · 오른쪽 위에서 끌 수 있어요</p>
+  </div>
+
+  <div class="stage"><img class="dosa" id="dosa" src="img/smile.webp" alt="무등산호랭이 영성쌤"></div>
+  <section class="scroll" id="scroll" aria-live="polite">
+    <p class="line" id="line"></p>
+    <button class="tap" id="tap" type="button" hidden>▼ 다음</button>
+    <div class="ctl" id="ctl"></div>
+  </section>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div>
+  <h2 id="mT">복채 결제</h2>
+  <p style="margin:0;text-align:center">2027 신년운세 상세풀이 · <b>1,000원</b></p>
+  <div id="payment-method"></div>
+  <div id="agreement"></div>
+  <p class="err" id="perr" role="alert"></p>
+  <button class="btn main" id="doPay" type="button" style="width:100%" disabled>1,000원 결제하기</button>
+  <button class="link" id="close" type="button">닫기</button>
+</div></div>
+
+<footer id="foot"></footer>
+<script src="common.js"></script>
+<script src="footer.js"></script>
+<script>
+{
+const S='甲乙丙丁戊己庚辛壬癸',SH='갑을병정무기경신임계',B='子丑寅卯辰巳午未申酉戌亥',BH='자축인묘진사오미신유술해';
+const EN=['목(木)','화(火)','토(土)','금(金)','수(水)'],EC=['#2f6b5a','#b3261e','#c9962b','#9a9183','#3b4a5a'];
+const BE=[4,2,0,0,2,1,1,2,3,3,2,4];
+const md=(a,n)=>((a%n)+n)%n;
+const D=[
+{good:'추진력과 책임감',care:'고집이 세 보일 수 있다는 것',img:'곧게 뻗은 큰 나무',t:'한번 마음먹으면 끝까지 밀고 가는 우두머리 기질이 있구먼. 사람들이 자네를 믿고 따르지.',total:'말과 재주가 돈으로 이어지는 흐름일세. 속에만 묵혀 둔 생각을 꺼내 보게. 다만 말이 앞서면 윗사람과 부딪히니 한 박자 쉬어 가게나.'},
+{good:'적응력과 친화력',care:'남 눈치를 너무 본다는 것',img:'어디서든 피어나는 꽃과 덩굴',t:'부드러워 보여도 생활력은 으뜸이지. 어딜 가든 사람을 얻는 재주가 있구먼.',total:'먹을 복, 놀 복, 돈 복이 함께 들어오는 흐름일세. 하고 싶던 일을 즐겁게 벌여 보게.'},
+{good:'열정과 표현력',care:'쉽게 달아오르고 쉽게 식는다는 것',img:'모두를 비추는 태양',t:'밝고 화끈한 무대 체질이구먼! 자네가 있으면 분위기가 살지.',total:'경쟁하는 기운이 늘지만 그만큼 무대도 커지는 흐름일세. 남 따라 하지 말고 자네 색깔로 승부하게.'},
+{good:'배려와 섬세함',care:'속으로 끙끙 앓는다는 것',img:'어둠을 밝히는 촛불',t:'섬세하고 정이 많은 사람이구먼. 한 사람 한 사람을 진심으로 챙기지.',total:'자네와 같은 기운이 들어와 든든한 흐름일세. 뜻 맞는 동료와 손잡으면 힘이 몇 배가 되지.'},
+{good:'믿음과 포용력',care:'변화에 조금 느리다는 것',img:'든든한 큰 산',t:'믿음직하고 품이 넓구먼. 다들 자네한테 기대고 싶어 하지.',total:'도와주는 사람과 문서의 기운이 들어오는 흐름일세. 계약·자격증·공부에 힘을 실어 보게.'},
+{good:'실속과 꼼꼼함',care:'걱정이 많다는 것',img:'곡식을 키우는 기름진 밭',t:'실속 있고 사람을 잘 키우는 살림꾼이구먼. 조용히 다 챙기지.',total:'번뜩이는 생각과 공부 기운이 강한 흐름일세. 한 우물을 깊게 파면 자네만의 무기가 생기네.'},
+{good:'결단력과 의리',care:'말이 날카로울 수 있다는 것',img:'단단한 바위와 쇠',t:'의리 있고 결단력이 있구먼. 한번 맡으면 끝을 보지.',total:'명예와 문서의 기운이 함께 들어오는 흐름일세. 쌓아 온 노력이 이름으로 드러나기 좋은 때지.'},
+{good:'감각과 완벽함',care:'예민해지기 쉽다는 것',img:'반짝이는 보석',t:'깔끔하고 감각이 좋구먼. 작은 것 하나 놓치지 않는 완벽주의자지.',total:'불 속에서 보석이 다듬어지는 흐름일세. 바쁘고 고될 수 있으나 지나고 나면 한층 단단해지네.'},
+{good:'지혜와 큰 그릇',care:'생각만 크고 실행이 늦을 수 있다는 것',img:'끝없이 넓은 바다',t:'그릇이 크고 지혜롭구먼. 큰 그림을 보는 전략가지.',total:'재물과 명예의 기운이 함께 들어오는 흐름일세. 안정과 결실을 다지기 좋은 해지.'},
+{good:'직관과 공감 능력',care:'감정의 오르내림이 크다는 것',img:'만물을 적시는 비와 이슬',t:'감수성이 풍부하고 눈치가 빠르구먼. 사람 마음을 잘 읽지.',total:'큰 기회와 큰 책임이 함께 오는 흐름일세. 기회는 잘 살피되 무리하게 판을 키우진 말게.'}];
+const ANI=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+const EL_TIP=['초록색 옷이나 화분을 가까이 하고, 아침 산책으로 하루를 여시게. 동쪽이 자네에게 힘을 주는 방향일세.','붉은 계열 소품을 곁에 두고, 햇볕을 자주 쬐게. 남쪽이 힘을 주는 방향일세.','노란색·황토색을 가까이 하고, 밥때를 규칙적으로 지키게. 마음의 중심을 잡는 게 비방일세.','흰색이나 금속 소품을 곁에 두고, 주변을 정리정돈하게. 서쪽이 힘을 주는 방향일세.','검정·남색을 가까이 하고, 물을 넉넉히 마시게. 북쪽이 힘을 주는 방향일세.'];
+function tti(b){
+  if(b===7)return ['wow','자네가 바로 **양띠**! 2027년은 자네 해(본명년)일세. 기운이 크게 움직이니 새 출발엔 좋지만, 무리는 말게.'];
+  if(b===6)return ['laugh','**말띠**와 양은 찰떡 짝꿍(육합)일세! 귀인이 손을 내밀어 주는 해지.'];
+  if(b===11||b===3)return ['laugh',`**${ANI[b]}띠**는 양과 한 팀(삼합)이지! 사람 복이 따르는 해일세.`];
+  if(b===1)return ['warn','**소띠**는 양과 정면으로 마주 보는(충) 사이라 변동이 많은 해일세. 이사·이직은 신중하게. 대신 움직이면 기회도 크지.'];
+  if(b===0)return ['warn','**쥐띠**는 양과 서로 껄끄러운(원진) 사이일세. 말 한마디만 조심하면 무탈하네.'];
+  if(b===10)return ['think','**개띠**는 양과 살짝 부딪히는 기운(형)이 있네. 서류와 약속을 꼼꼼히 챙기게.'];
+  return ['smile',`**${ANI[b]}띠**는 양과 무난한 사이일세. 올해는 자네 하기 나름이지!`];
+}
+const MON=['12월','2028년 1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월'];
+const HAP=[1,0,11,10,9,8,7,6,5,4,3,2],SAM=[[8,0,4],[11,3,7],[2,6,10],[5,9,1]];
+function months(db){
+  const good=new Set([HAP[db],...SAM.find(g=>g.includes(db)).filter(x=>x!==db)]),bad=(db+6)%12;
+  const ord=[2,3,4,5,6,7,8,9,10,11,0,1];
+  return {good:ord.filter(b=>good.has(b)).map(b=>MON[b]),bad:MON[bad]};
+}
+const TEASE={money:'돈이 새는 구멍 하나와, 새로 들어오는 길 하나가 보이네.',work:'자네 일에 힘을 실어 줄 사람이 어느 쪽에서 오는지 보이네.',love:'올해 곁에 둘 인연과 정리할 인연이 또렷이 보이네.',health:'올해 특히 아껴야 할 몸의 자리가 하나 보이네.',all:'재물, 일, 사람, 건강… 하나하나 짚어 줄 대목이 많구먼.'};
+const CONCERN={money:'재물운',work:'일·사업운',love:'인연운',health:'건강운',all:'올해 운 전체'};
+
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const dosa=$('dosa'),line=$('line'),tap=$('tap'),ctl=$('ctl');
+
+function face(k){const src=FACE[k];if(dosa.getAttribute('src')===src)return;dosa.src=src;dosa.classList.remove('pop');void dosa.offsetWidth;dosa.classList.add('pop');SFX('pop')}
+// **굵게** 지원 타자기
+let skip=false;
+async function type(txt){
+  const html=esc(txt).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'),plain=txt.replace(/\*\*/g,'');
+  skip=false;line.textContent='';
+  for(let i=1;i<=plain.length;i++){if(skip)break;line.textContent=plain.slice(0,i);await wait(32)}
+  line.innerHTML=html;
+}
+line.onclick=()=>{skip=true};
+function next(){return new Promise(r=>{tap.hidden=false;tap.focus({preventScroll:true});const go=()=>{tap.hidden=true;tap.onclick=null;line.onclick=()=>{skip=true};r()};tap.onclick=go;line.onclick=go})}
+async function say(k,txt,keep){face(k);if(!keep)ctl.innerHTML='';await type(txt);await next()}
+async function ask(k,txt,html,bind){face(k);ctl.innerHTML='';await type(txt);ctl.innerHTML=html;return new Promise(r=>bind(r))}
+
+const TERMS=[[1,6,1],[2,4,2],[3,6,3],[4,5,4],[5,6,5],[6,6,6],[7,7,7],[8,8,8],[9,8,9],[10,8,10],[11,7,11],[12,7,0]];
+function calc(y,m,d,hb){
+  const ys=(m<2||(m===2&&d<4))?y-1:y;
+  const yS=md(ys-4,10),yB=md(ys-4,12);
+  let mB=0;for(const t of TERMS){if(m>t[0]||(m===t[0]&&d>=t[1]))mB=t[2]}
+  const mS=md((yS%5)*2+2+md(mB-2,12),10);
+  const days=Math.round((Date.UTC(y,m-1,d)-Date.UTC(1900,0,1))/864e5);
+  const di=md(days+10,60),dS=di%10,dB=di%12;
+  return {y:[yS,yB],m:[mS,mB],d:[dS,dB],h:hb>=0?[md((dS%5)*2+hb,10),hb]:null};
+}
+function tile(lab,p,me){
+  if(!p)return `<div class="pl"><small>${lab}</small><span class="gz" style="opacity:.45">?</span><span class="hg">모름</span></div>`;
+  return `<div class="pl${me?' me':''}"><small>${lab}</small><span class="gz">${S[p[0]]}</span><span class="gz">${B[p[1]]}</span><span class="hg">${SH[p[0]]}${BH[p[1]]}</span></div>`;
+}
+
+let cur={};
+async function run(){
+  await say('smile','어서 오시게. 나는 무등산에서 도를 닦는 **무등산호랭이 영성쌤**일세.');
+  await say('meditate','젊어서 중국 **상산**에 들어가 50년 동안 명리학과 관상, 풍수지리, 음양오행학, 자미두수, 역경까지 두루 닦았지. 무등산에 터를 잡은 지도 어느덧 스무 해가 넘었구먼.');
+  const mode=await ask('laugh','허허, 먼 길 왔구먼. 그래, 오늘은 무엇을 보러 왔는가?',
+    `<div class="choices"><button class="btn" data-m="saju" style="grid-column:1/-1">🐯 2027 신년운세</button><button class="btn" data-m="lover">💕 연인 궁합</button><button class="btn" data-m="couple">💍 부부 궁합</button><button class="btn" data-m="biz" style="grid-column:1/-1">🤝 사업파트너 궁합</button></div>`,
+    r=>{ctl.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>r(b.dataset.m))});
+  if(mode!=='saju')return runGh(mode);
+  await say('smile','좋네. 새해 운을 한번 짚어 봄세.');
+
+  const nm=await ask('smile','먼저 자네 이름을 알려 주게. 별명도 괜찮네.',
+    `<input id="nm" maxlength="12" placeholder="예: 김영성" autocomplete="off"><button class="btn main" id="ok">알려 드리기</button>`,
+    r=>{const f=()=>r($('nm').value.trim()||'손님');$('ok').onclick=f;$('nm').onkeydown=e=>{if(e.key==='Enter')f()};$('nm').focus()});
+  cur.nm=nm;cur.mode='saju';
+
+  let yo='',mo='';for(let y=2007;y>=1930;y--)yo+=`<option value="${y}"${y===1975?' selected':''}>${y}년</option>`;for(let m=1;m<=12;m++)mo+=`<option value="${m}">${m}월</option>`;
+  const bd=await ask('think',`**${nm}**이라… 좋은 이름이구먼. 태어난 날은 언제인가? 양력으로 알려 주게.`,
+    `<div class="row"><select id="yy" aria-label="태어난 해">${yo}</select><select id="mm" aria-label="태어난 달">${mo}</select><select id="dd" aria-label="태어난 날"></select></div><button class="btn main" id="ok">이날 태어났어요</button>`,
+    r=>{const fill=()=>{const n=new Date(+$('yy').value,+$('mm').value,0).getDate(),v=+$('dd').value||1;$('dd').innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}일</option>`).join('');$('dd').value=Math.min(v,n)};
+      $('yy').onchange=fill;$('mm').onchange=fill;fill();$('ok').onclick=()=>r({y:+$('yy').value,m:+$('mm').value,d:+$('dd').value})});
+
+  const HN=['자시 (밤 11:30~1:29)','축시 (1:30~3:29)','인시 (3:30~5:29)','묘시 (5:30~7:29)','진시 (7:30~9:29)','사시 (9:30~11:29)','오시 (낮 11:30~1:29)','미시 (1:30~3:29)','신시 (3:30~5:29)','유시 (5:30~7:29)','술시 (7:30~9:29)','해시 (9:30~11:29)'];
+  const hb=await ask('think','태어난 시각도 아는가? 모르면 "모름"으로 두어도 괜찮네.',
+    `<select id="hh" aria-label="태어난 시간"><option value="-1">모름</option>${HN.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select><button class="btn main" id="ok">다 됐어요</button>`,
+    r=>{$('ok').onclick=()=>r(+$('hh').value)});
+
+  const cc=await ask('warm','그래, 요즘 제일 마음 쓰이는 게 무엇인가?',
+    `<div class="choices"><button class="btn" data-c="money">💰 돈·재물</button><button class="btn" data-c="work">💼 일·사업</button><button class="btn" data-c="love">💞 사람·인연</button><button class="btn" data-c="health">🌿 건강</button><button class="btn" data-c="all" style="grid-column:1/-1">🐯 그냥 전부 다요!</button></div>`,
+    r=>{ctl.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>r(b.dataset.c))});
+  cur.concern=cc;
+
+  const R=calc(bd.y,bd.m,bd.d,hb);cur.stem=R.d[0];
+  try{sessionStorage.setItem('hr-saju',JSON.stringify(cur))}catch(e){}
+
+  face('meditate');ctl.innerHTML=`<div class="pillars" id="pls">${tile('시주',R.h)+tile('일주 · 나',R.d,1)+tile('월주',R.m)+tile('연주',R.y)}</div>`;
+  SFX('moktak',0);SFX('moktak',.55);SFX('moktak',1.1);
+  await type('잠시 눈을 감고… 자네 사주를 펼쳐 보겠네.');
+  const pls=[...$('pls').children];for(let i=0;i<4;i++){await wait(550);SFX('brush');pls[i].classList.add('in')}
+  await wait(500);await next();
+
+  const k=D[R.d[0]];
+  SFX('gong');
+  await say('wow',`오호! 자네는 **${SH[R.d[0]]}(${S[R.d[0]]})** 일간, **${k.img}** 같은 사람이구먼!`,true);
+  await say('smile',k.t,true);
+  await say('cheer',`자네의 큰 장점은 **${k.good}**일세. 이건 누구도 못 따라오지.`,true);
+  await say('warn',`다만 조심할 점은 **${k.care}**이야. 알고 있으면 반은 막은 셈이네.`,true);
+
+  const cnt=[0,0,0,0,0];[R.y,R.m,R.d,R.h].forEach(p=>{if(p){cnt[Math.floor(p[0]/2)]++;cnt[BE[p[1]]]++}});
+  const tot=cnt.reduce((a,b)=>a+b,0),mx=Math.max(...cnt),strong=cnt.indexOf(mx),zero=cnt.map((c,i)=>c===0?EN[i]:null).filter(Boolean);
+  ctl.innerHTML=`<div class="bars">${cnt.map((c,i)=>`<div class="bar"><span style="color:${EC[i]}">${EN[i]}</span><i><b style="width:0;background:${EC[i]}" data-w="${c/tot*100}"></b></i><span>${c}</span></div>`).join('')}</div>`;
+  setTimeout(()=>ctl.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%'),60);
+  await say('think',`흠… 자네 사주엔 **${EN[strong]}** 기운이 가장 넉넉하구먼.`+(zero.length?` **${zero.join(', ')}** 기운은 비어 있으니, 사람과 습관으로 채워 가면 되네.`:' 다섯 기운이 고루 있어 균형이 좋구먼.'),true);
+
+  const weak=zero.length?cnt.indexOf(0):cnt.indexOf(Math.min(...cnt));
+  ctl.innerHTML=`<div class="tipbox"><b>${EN[weak]} 기운 채우는 비방</b><span>${EL_TIP[weak]}</span></div>`;SFX('sparkle');
+  await say('warm',`모자란 **${EN[weak]}** 기운은 이렇게 채워 보게. 이건 내가 공짜로 알려 주는 비방일세.`,true);
+  const [tf,tt]=tti(R.y[1]);
+  ctl.innerHTML=`<div class="tipbox"><b>${ANI[R.y[1]]}띠 × 2027 양띠 해</b><span>입춘 기준으로 본 자네의 띠일세.</span></div>`;
+  await say(tf,tt,true);
+  ctl.innerHTML=`<div class="cut"><span class="sfx">두둥!</span><img src="${FACE.fight}" alt=""><div class="bub">2027년은<br>붉은 양의 해,<br>정미년(丁未年)!</div></div>`;
+  SFX('dung');
+  await say('fight','내년은 불(火)과 흙(土)의 기운이 훨훨 타오르는 해일세.',true);
+  await say('cheer','그래서 자네의 2027년 총운은…');
+  await say('laugh',k.total);
+  const M=months(R.d[1]);
+  ctl.innerHTML=`<div class="mons"><div><b>기운이 열리는 달</b>${M.good.map(m=>`<span class="mg">${m}</span>`).join('')}</div><div><b>한 박자 쉬어 갈 달</b><span class="mb">${M.bad}</span></div><p class="note" style="margin:4px 0 0">절기 기준이라 그달 초순(4~8일쯤)부터 바뀌네.</p></div>`;
+  SFX('sparkle');
+  await say('fight',`2027년 자네에게 기운이 열리는 달은 **${M.good.join(', ')}**일세. 중요한 일은 이때 힘을 실어 보게.`,true);
+  await say('warn',`**${M.bad}**은 자네 일주와 부딪히는 달이라, 큰 결정은 한 번 더 생각하게나.`,true);
+
+  ctl.innerHTML='';
+  await say('meditate',`가만있어 보게… 자네가 궁금해한 **${CONCERN[cc]}**을 들여다보니, ${TEASE[cc]}`);
+  await say('warn','이건 50년 내공으로도 함부로 말하지 않는 대목이라네. 아무에게나 풀어 주지 않지.');
+  face('play');SFX('sparkle');
+  ctl.innerHTML=`<div class="seal"><span class="stamp" aria-hidden="true">封</span>
+    <p class="sealt">영성쌤의 <b>50년 내공</b>이 담긴<br>2027 상세풀이</p>
+    <ul class="inside"><li><b>재물운</b> 돈이 새는 곳과 들어오는 길</li><li><b>일·사업운</b> 힘을 실을 때와 쉬어 갈 때</li><li><b>인연운</b> 곁에 둘 사람, 조심할 사람</li><li><b>건강운</b> 올해 아껴야 할 몸의 자리</li><li><b>행운 비방</b> 행운의 색·숫자·작은 습관</li></ul>
+    <dl class="prod"><dt>상품</dt><dd>2027 신년운세 상세풀이</dd><dt>가격</dt><dd>1,000원</dd><dt>제공</dt><dd>결제 즉시 이 화면에서 열람 (배송 없음)</dd><dt>환불</dt><dd><a href="refund.html">환불정책 보기</a></dd></dl>
+    <button class="btn main" id="pay" style="width:100%">1,000원 복채로 봉인 풀기</button>
+    <button class="link" id="again">처음부터 다시 보기</button></div>
+    <p class="note">※ 무등산호랭이 영성쌤은 이야기 속 도사 캐릭터이며, 풀이는 명리학 이론으로 자동 계산됩니다.<br>명리학을 바탕으로 한 참고용 콘텐츠이며, 미래를 단정하거나 보장하지 않습니다.<br>양력 기준, 절기는 평균 날짜로 계산한 간편 만세력입니다.</p>`;
+  await type(`허허, 여기서부턴 복채를 받아야 하네~ 커피 한 모금 값, **1,000원**이면 봉인을 풀어 주지.`);
+  $('pay').onclick=openPay;$('again').onclick=()=>location.reload();
+}
+
+// ===== 궁합 =====
+const GT={lover:{n:'연인',you:'연인',seat:'배우자 자리',e:'💕'},couple:{n:'부부',you:'배우자',seat:'배우자 자리',e:'💍'},biz:{n:'사업파트너',you:'파트너',seat:'운영 자리',e:'🤝'}};
+const HYE=[[2,5],[5,8],[2,8],[1,10],[10,7],[1,7],[0,3]],WON={0:7,7:0,1:6,6:1,2:9,9:2,3:8,8:3,4:11,11:4,5:10,10:5};
+function stemRel(a,b){if(Math.abs(a-b)===5)return'hap';const ea=Math.floor(a/2),eb=Math.floor(b/2);if(ea===eb)return'bihwa';if((ea+1)%5===eb)return'give';if((eb+1)%5===ea)return'get';if((ea+2)%5===eb)return'lead';return'led'}
+function brRel(a,b){if(HAP[a]===b)return'yukhap';if(a!==b&&SAM.some(g=>g.includes(a)&&g.includes(b)))return'samhap';if((a+6)%12===b)return'chung';if(WON[a]===b)return'wonjin';if(HYE.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a)))return'hyeong';if(a===b)return'same';return'none'}
+const flat=R=>[R.y[0],R.y[1],R.m[0],R.m[1],R.d[0],R.d[1],R.h?R.h[0]:-1,R.h?R.h[1]:-1];
+const cnt5=R=>{const c=[0,0,0,0,0];[R.y,R.m,R.d,R.h].forEach(p=>{if(p){c[Math.floor(p[0]/2)]++;c[BE[p[1]]]++}});return c};
+
+async function askPerson(who,faceK,nameQ){
+  const nm=await ask(faceK,nameQ,`<input id="nm" maxlength="12" placeholder="이름이나 별명" autocomplete="off"><button class="btn main" id="ok">알려 드리기</button>`,
+    r=>{const f=()=>r($('nm').value.trim()||who);$('ok').onclick=f;$('nm').onkeydown=e=>{if(e.key==='Enter')f()};$('nm').focus()});
+  let yo='',mo='';for(let y=2007;y>=1930;y--)yo+=`<option value="${y}"${y===1980?' selected':''}>${y}년</option>`;for(let m=1;m<=12;m++)mo+=`<option value="${m}">${m}월</option>`;
+  const HN=['자시 (밤 11:30~1:29)','축시 (1:30~3:29)','인시 (3:30~5:29)','묘시 (5:30~7:29)','진시 (7:30~9:29)','사시 (9:30~11:29)','오시 (낮 11:30~1:29)','미시 (1:30~3:29)','신시 (3:30~5:29)','유시 (5:30~7:29)','술시 (7:30~9:29)','해시 (9:30~11:29)'];
+  const bd=await ask('think',`**${nm}**님은 언제 태어났는가? 양력으로, 시간은 모르면 "모름"으로 두게.`,
+    `<div class="row"><select id="yy" aria-label="태어난 해">${yo}</select><select id="mm" aria-label="태어난 달">${mo}</select><select id="dd" aria-label="태어난 날"></select></div><select id="hh" aria-label="태어난 시간"><option value="-1">태어난 시간 모름</option>${HN.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select><button class="btn main" id="ok">다 됐어요</button>`,
+    r=>{const fill=()=>{const n=new Date(+$('yy').value,+$('mm').value,0).getDate(),v=+$('dd').value||1;$('dd').innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}일</option>`).join('');$('dd').value=Math.min(v,n)};
+      $('yy').onchange=fill;$('mm').onchange=fill;fill();$('ok').onclick=()=>r({y:+$('yy').value,m:+$('mm').value,d:+$('dd').value,h:+$('hh').value})});
+  return {nm,R:calc(bd.y,bd.m,bd.d,bd.h)};
+}
+
+async function runGh(kind){
+  const T=GT[kind],biz=kind==='biz';
+  await say('laugh',biz?'허허, 동업은 궁합이 반이지! 함께 일할 사람과 기운이 맞는지 보세.':`허허, ${T.n} 궁합이라… 두 사람의 인연이 어떤지 한번 짚어 봄세.`);
+  const A=await askPerson('나','smile','먼저 자네 이름부터 알려 주게.');
+  const B=await askPerson(T.you,'warm',`이번엔 ${T.you}의 이름을 알려 주게.`);
+  const a=A.nm,b=B.nm;
+  cur={mode:'gh',type:kind,a:flat(A.R),b:flat(B.R),an:a,bn:b};
+  try{sessionStorage.setItem('hr-gh',JSON.stringify(cur))}catch(e){}
+
+  face('meditate');
+  const row=(n,R)=>`<p class="ghn">${esc(n)}</p><div class="pillars sm">${tile('시주',R.h)+tile('일주',R.d,1)+tile('월주',R.m)+tile('연주',R.y)}</div>`;
+  ctl.innerHTML=row(a,A.R)+row(b,B.R);
+  SFX('moktak',0);SFX('moktak',.55);SFX('moktak',1.1);
+  await type('두 사람의 사주를 나란히 펼쳐 보겠네…');
+  const pls=[...ctl.querySelectorAll('.pl')];for(const p of pls){await wait(260);SFX('brush');p.classList.add('in')}
+  await wait(400);await next();
+
+  const sr=stemRel(A.R.d[0],B.R.d[0]);
+  const SR={hap:['wow',`오호! 두 사람의 일간이 서로 끌어당기는 **천간합**일세. ${biz?'처음부터 손발이 척척 맞았겠구먼!':'처음부터 자석처럼 끌렸겠구먼!'}`],
+    give:['warm',`**${a}**님이 **${b}**님을 북돋아 주는 **상생**의 기운일세. ${biz?'자네가 뒤를 받치면 상대가 크게 뛰지.':'자네는 주는 사랑, 상대는 받는 사랑이지.'}`],
+    get:['warm',`**${b}**님이 **${a}**님을 북돋아 주는 **상생**의 기운일세. ${biz?'상대가 자네를 밀어주는 사이지.':'상대가 자네를 아끼고 챙기는 사랑이지.'}`],
+    bihwa:['laugh',`두 사람은 같은 기운(**비화**)을 타고났구먼. ${biz?'생각이 잘 통하는 사이지!':'친구처럼 편한 사이지!'}`],
+    lead:['think',`**${a}**님이 **${b}**님을 다듬어 주는 **상극**의 기운일세. 부딪히기도 하지만 서로를 단단하게 만드는 사이지.`],
+    led:['think',`**${b}**님이 **${a}**님을 다듬어 주는 **상극**의 기운일세. 부딪히기도 하지만 서로를 단단하게 만드는 사이지.`]}[sr];
+  ctl.innerHTML=`<div class="tipbox"><b>${SH[A.R.d[0]]}(${S[A.R.d[0]]}) × ${SH[B.R.d[0]]}(${S[B.R.d[0]]})</b><span>두 사람의 일간, 타고난 본바탕끼리의 만남일세.</span></div>`;
+  SFX('gong');await say(SR[0],SR[1],true);
+
+  const br=brRel(A.R.d[1],B.R.d[1]);
+  const BR={yukhap:['cheer','짝을 이루는 **육합**일세! 함께 지내기 편한 사이지.'],samhap:['cheer','한 팀을 이루는 **삼합**일세! 같이 꿈을 꾸면 힘이 커지네.'],chung:['warn','서로 마주 보는 **충**이 있구먼. 다르기에 끌리지만 조율이 필요하네.'],wonjin:['warn','**원진**이 살짝 있구먼. 서운함만 쌓지 않으면 되네.'],hyeong:['think','**형**이 살짝 있네. 약속을 잘 챙기면 문제없지.'],same:['smile','같은 기운이라 서로 닮았구먼.'],none:['smile','무난한 사이일세. 두 사람 하기 나름이지.']}[br];
+  ctl.innerHTML=`<div class="tipbox"><b>${T.seat} · ${BH[A.R.d[1]]} × ${BH[B.R.d[1]]}</b><span>일주 아래 글자는 ${biz?'일하는 방식과 운영':'배우자와 생활'}을 보는 자리일세.</span></div>`;
+  await say(BR[0],`두 사람의 **${T.seat}**는 `+BR[1],true);
+
+  const yr=brRel(A.R.y[1],B.R.y[1]);
+  const YP={yukhap:'찰떡 짝꿍(육합)일세!',samhap:'한 팀(삼합)일세!',chung:'정면으로 마주 보는(충) 사이라 밀고 당기는 맛이 있지.',wonjin:'살짝 껄끄러운(원진) 사이지만 말 한마디면 풀리네.',hyeong:'살짝 부딪히는(형) 기운이 있으니 약속을 잘 지키게.',same:'같은 띠라 서로를 잘 알지.',none:'무난한 사이일세.'}[yr];
+  ctl.innerHTML=`<div class="tipbox"><b>${ANI[A.R.y[1]]}띠 × ${ANI[B.R.y[1]]}띠</b><span>입춘 기준으로 본 두 사람의 띠일세.</span></div>`;
+  await say(['yukhap','samhap','same'].includes(yr)?'laugh':(yr==='none'?'smile':'think'),`띠로 보면 **${ANI[A.R.y[1]]}띠**와 **${ANI[B.R.y[1]]}띠**, ${YP}`,true);
+
+  const ca=cnt5(A.R),cb=cnt5(B.R);
+  let fill=null;for(let i=0;i<5;i++){if(ca[i]===0&&cb[i]>0){fill=`**${a}**님에게 없는 **${EN[i]}** 기운을 **${b}**님이 채워 주는구먼. 서로에게 꼭 필요한 사람이야.`;break}if(cb[i]===0&&ca[i]>0){fill=`**${b}**님에게 없는 **${EN[i]}** 기운을 **${a}**님이 채워 주는구먼. 서로에게 꼭 필요한 사람이야.`;break}}
+  const sum=ca.map((v,i)=>v+cb[i]),wk=sum.indexOf(Math.min(...sum));
+  ctl.innerHTML=`<div class="bars">${sum.map((c,i)=>`<div class="bar"><span style="color:${EC[i]}">${EN[i]}</span><i><b style="width:0;background:${EC[i]}" data-w="${c/sum.reduce((x,y)=>x+y,0)*100}"></b></i><span>${c}</span></div>`).join('')}</div><p class="note" style="margin:4px 0 0">두 사람 오행을 합친 모습</p>`;
+  setTimeout(()=>ctl.querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w+'%'),60);
+  await say('warm',fill||`두 사람 모두 **${EN[wk]}** 기운이 적구먼. 함께 채워 가면 되네.`,true);
+
+  let sc=60+{hap:20,give:14,get:14,bihwa:8,lead:-4,led:-4}[sr]+{yukhap:12,samhap:9,chung:-8,wonjin:-6,hyeong:-4,same:3,none:4}[br]+{yukhap:6,samhap:5,chung:-4,wonjin:-3,hyeong:-2,same:2,none:2}[yr];
+  let bonus=0;for(let i=0;i<5;i++){if((ca[i]===0&&cb[i]>=1)||(cb[i]===0&&ca[i]>=1))bonus+=3}sc+=Math.min(bonus,9);sc=Math.max(48,Math.min(98,sc));
+  const G=biz?['천생 동업자','찰떡 파트너','믿을 만한 파트너','역할을 나누면 꽃피는 사이','서로 다른 두 기운']:['천생연분','찰떡궁합','좋은 인연','노력하면 꽃피는 궁합','서로 다른 두 기운'];
+  const grade=sc>=90?G[0]:sc>=80?G[1]:sc>=70?G[2]:sc>=60?G[3]:G[4];
+  face('meditate');ctl.innerHTML=`<div class="score"><div class="ring" id="ring"><b id="scn">0</b><small>점</small></div><p class="grade" id="grd"></p></div>`;
+  await type('자, 이제 두 사람의 궁합 점수를 매겨 보겠네…');
+  SFX('dung');for(let v=0;v<=sc;v+=2){$('scn').textContent=v;$('ring').style.setProperty('--p',v);await wait(18)}
+  $('scn').textContent=sc;$('ring').style.setProperty('--p',sc);$('grd').textContent=grade;SFX('gong');SFX('sparkle');
+  await wait(300);await next();
+  await say(sc>=70?'bless':'comfort',sc>=70?`**${sc}점**, **${grade}**일세! 허허, 좋은 인연을 만났구먼.`:`**${sc}점**, **${grade}**일세. 점수보다 중요한 건 서로를 아는 마음이지. 다름을 알면 길이 보이네.`,true);
+
+  ctl.innerHTML='';
+  await say('meditate',biz?'가만있어 보게… 두 사람이 크게 부딪힐 수 있는 지점과, 2027년 함께 일을 벌이기 좋은 달이 보이네.':'가만있어 보게… 두 사람이 크게 다툴 수 있는 지점과, 2027년 둘이 함께 기운이 열리는 달이 보이네.');
+  await say('warn','이건 두 사람만 알아야 할 이야기라네. 아무에게나 풀어 주지 않지.');
+  face('play');SFX('sparkle');
+  const L=biz?[['함께 일하는 방식','누가 앞장서고 누가 받칠지'],['금이 가는 지점','다툼이 생기는 진짜 이유'],['돈·운영 궁합','돈 관리와 일 처리 방식'],['함께 번창하는 비방','둘에게 모자란 기운 채우기'],['2027 좋은 달','함께 일 벌이기 좋은 달']]:[['사랑 방식','누가 주고 누가 받는 사랑인지'],['다툼이 생기는 지점','싸움의 진짜 씨앗'],['생활 궁합','함께 사는 데 맞는 점·안 맞는 점'],['오래가는 비방','둘에게 모자란 기운 채우기'],['2027 좋은 달','둘이 함께 기운이 열리는 달']];
+  ctl.innerHTML=`<div class="seal"><span class="stamp" aria-hidden="true">封</span>
+    <p class="sealt">영성쌤의 <b>50년 내공</b>이 담긴<br>${T.n} 궁합 상세풀이</p>
+    <ul class="inside">${L.map(x=>`<li><b>${x[0]}</b> ${x[1]}</li>`).join('')}</ul>
+    <dl class="prod"><dt>상품</dt><dd>${T.n} 궁합 상세풀이</dd><dt>가격</dt><dd>1,000원</dd><dt>제공</dt><dd>결제 즉시 이 화면에서 열람 (배송 없음)</dd><dt>환불</dt><dd><a href="refund.html">환불정책 보기</a></dd></dl>
+    <button class="btn main" id="pay" style="width:100%">1,000원 복채로 봉인 풀기</button>
+    <button class="link" id="again">처음부터 다시 보기</button></div>
+    <p class="note">※ 무등산호랭이 영성쌤은 이야기 속 도사 캐릭터이며, 풀이는 명리학 이론으로 자동 계산됩니다.<br>궁합 점수는 재미로 보는 참고 지표이며, 관계를 단정하지 않습니다.</p>`;
+  await type(`허허, 여기서부턴 복채를 받아야 하네~ 커피 한 모금 값, **1,000원**이면 봉인을 풀어 주지.`);
+  $('pay').onclick=openPay;$('again').onclick=()=>location.reload();
+}
+
+let widgets=null;
+async function openPay(){
+  $('modal').classList.add('on');$('perr').textContent='';
+  if(widgets)return;
+  try{
+    if(!window.TossPayments||!/^(test|live)_gck_/.test(window.TOSS_CLIENT_KEY||'')){$('mT').textContent='복채 창구 준비 중';$('perr').textContent='허허, 복채 받는 창구는 곧 열린다네! 그때까지는 무료 풀이를 마음껏 즐기게.';return}
+    const tp=TossPayments(window.TOSS_CLIENT_KEY);
+    widgets=tp.widgets({customerKey:TossPayments.ANONYMOUS});
+    await widgets.setAmount({currency:'KRW',value:1000});
+    await Promise.all([widgets.renderPaymentMethods({selector:'#payment-method',variantKey:'DEFAULT'}),widgets.renderAgreement({selector:'#agreement',variantKey:'AGREEMENT'})]);
+    $('doPay').disabled=false;
+  }catch(e){widgets=null;$('perr').textContent=e.message||'결제창을 불러오지 못했어요.'}
+}
+$('close').onclick=()=>$('modal').classList.remove('on');
+$('doPay').onclick=async()=>{
+  const gh=cur.mode==='gh';
+  try{await widgets.requestPayment({orderId:'HR'+Date.now()+Math.random().toString(36).slice(2,8),orderName:gh?GT[cur.type].n+' 궁합 상세풀이':'2027 신년운세 상세풀이',
+    successUrl:location.origin+(gh?'/success.html?p=gh':'/success.html?s='+cur.stem),failUrl:location.origin+'/fail.html'})}
+  catch(e){$('perr').textContent=e.message||'결제가 취소되었어요.'}
+};
+
+$('enter').onclick=()=>{SFX.unlock();SFX('wind');$('intro').remove();run()};
+}
+</script>
+</body>
+</html>
