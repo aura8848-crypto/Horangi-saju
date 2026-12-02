@@ -21,7 +21,7 @@
     <h1>신년운세</h1>
     <p class="legend">중국 상산(商山)에서 50년 명리학·관상·풍수지리<br>음양오행학·자미두수·역경을 닦고<br>무등산에 터를 잡은 지 스무 해,<br><b>무등산호랭이 영성쌤</b>이 자네의 새해 운을 짚어 드립니다</p>
     <button class="btn main" id="enter" type="button">영성쌤 뵈러 가기</button>
-    <p class="note" style="color:#a9a08a">🔔 소리가 나요 · 오른쪽 위에서 끌 수 있어요</p>
+    <p class="note" style="color:#a9a08a">🔔 신비로운 음악과 소리가 나요 · 오른쪽 위에서 끌 수 있어요</p>
   </div>
 
   <div class="stage"><img class="dosa" id="dosa" src="img/smile.webp" alt="무등산호랭이 영성쌤"></div>
@@ -314,7 +314,7 @@ $('doPay').onclick=async()=>{
   catch(e){$('perr').textContent=e.message||'결제가 취소되었어요.'}
 };
 
-$('enter').onclick=()=>{SFX.unlock();SFX('wind');$('intro').remove();run()};
+$('enter').onclick=()=>{SFX.unlock();SFX('wind');BGM.start();$('intro').remove();run()};
 }
 </script>
 </body>

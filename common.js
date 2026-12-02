@@ -30,9 +30,62 @@
     dung:function(){tone(98,0,.6,.3,'triangle');tone(73,.18,.9,.3,'triangle')},                                                                     // 두둥
     sparkle:function(){[1760,2217,2637,3520].forEach(function(f,i){tone(f,i*.07,.5,.05)})}                                                          // 반짝
   };
+
+  // ===== 신비로운 국악풍 BGM (코드로 직접 연주: 저작권·비용 없음) =====
+  // 낮게 깔리는 울림 + 바람 소리 + 가야금 같은 퉁김(계면조 D·F·G·A·C) + 메아리 + 가끔 은은한 징
+  var bg=null;
+  function bgmStart(){
+    var c=ac();if(!c||bg)return;
+    var out=c.createGain();out.gain.value=0;out.connect(c.destination);
+    out.gain.linearRampToValueAtTime(.55,c.currentTime+4);
+    // 메아리
+    var dl=c.createDelay(2),fb=c.createGain(),dlf=c.createBiquadFilter();dl.delayTime.value=.42;fb.gain.value=.38;dlf.type='lowpass';dlf.frequency.value=1800;
+    dl.connect(dlf).connect(fb).connect(dl);dlf.connect(out);
+    var nodes=[];
+    // 낮은 울림(드론): D2·A2·D3, 천천히 숨 쉬듯
+    [[73.42,.05],[110,.03],[146.83,.018]].forEach(function(f,i){
+      var o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();
+      o.type=i?'sine':'triangle';o.frequency.value=f[0];g.gain.value=f[1];
+      l.frequency.value=.05+i*.03;lg.gain.value=f[1]*.6;l.connect(lg).connect(g.gain);
+      o.connect(g).connect(out);o.start();l.start();nodes.push(o,l);
+    });
+    // 바람 소리
+    var n=c.sampleRate*3,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;
+    var ws=c.createBufferSource();ws.buffer=b;ws.loop=true;var wf=c.createBiquadFilter();wf.type='bandpass';wf.Q.value=.7;wf.frequency.value=500;
+    var wl=c.createOscillator(),wlg=c.createGain();wl.frequency.value=.07;wlg.gain.value=300;wl.connect(wlg).connect(wf.frequency);
+    var wg=c.createGain();wg.gain.value=.022;ws.connect(wf).connect(wg).connect(out);ws.start();wl.start();nodes.push(ws,wl);
+    // 가야금 퉁김
+    var SC=[293.66,349.23,392,440,523.25,587.33,698.46],last=2;
+    function pluck(f,t,v){
+      var o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();
+      o.type='triangle';o2.type='sine';o.frequency.setValueAtTime(f*1.012,t);o.frequency.exponentialRampToValueAtTime(f,t+.08);o2.frequency.value=f*2;
+      // 농현(떨림)
+      var vb=c.createOscillator(),vg=c.createGain();vb.frequency.value=5.5;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(f*.012,t+.6);vb.connect(vg);vg.connect(o.frequency);
+      lp.type='lowpass';lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(700,t+1.5);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+3);
+      var g2=c.createGain();g2.gain.value=.25;o2.connect(g2).connect(g);
+      o.connect(g);g.connect(lp);lp.connect(out);lp.connect(dl);
+      o.start(t);o2.start(t);vb.start(t);o.stop(t+3.1);o2.stop(t+3.1);vb.stop(t+3.1);
+    }
+    function phrase(){
+      if(!bg)return;var t=c.currentTime+.05,k=2+Math.floor(Math.random()*3);
+      for(var i=0;i<k;i++){last=Math.max(0,Math.min(SC.length-1,last+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));pluck(SC[last],t,.09+Math.random()*.05);t+=.32+Math.random()*.5}
+      if(Math.random()<.18){[110,220,331].forEach(function(f,j){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05/(j+1),t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+5);o.connect(g).connect(out);o.start(t);o.stop(t+5.1)})}
+      bg.timer=setTimeout(phrase,(t-c.currentTime)*1000+1600+Math.random()*2600);
+    }
+    bg={out:out,nodes:nodes};bg.timer=setTimeout(phrase,1200);
+  }
+  function bgmStop(){
+    if(!bg||!ctx)return;var b0=bg;bg=null;clearTimeout(b0.timer);
+    b0.out.gain.cancelScheduledValues(ctx.currentTime);b0.out.gain.setValueAtTime(b0.out.gain.value,ctx.currentTime);b0.out.gain.linearRampToValueAtTime(0,ctx.currentTime+1);
+    setTimeout(function(){b0.nodes.forEach(function(x){try{x.stop()}catch(e){}});b0.out.disconnect()},1200);
+  }
+  window.BGM={start:function(){if(on)bgmStart()},stop:bgmStop};
+  // 첫 터치 때 자동으로 시작 (브라우저가 소리를 막지 않도록)
+  document.addEventListener('pointerdown',function f(){document.removeEventListener('pointerdown',f);if(on)bgmStart()},{once:true});
   window.SFX=function(k,t){if(on&&S[k])S[k](t)};
   window.SFX.unlock=ac;
   var b=document.getElementById('snd');
   if(b){var draw=function(){b.textContent=on?'🔔':'🔕';b.setAttribute('aria-label',on?'효과음 끄기':'효과음 켜기')};draw();
-    b.onclick=function(){on=!on;try{localStorage.setItem('hr-snd',on?'on':'off')}catch(e){}draw();if(on){ac();S.wind()}}}
+    b.onclick=function(){on=!on;try{localStorage.setItem('hr-snd',on?'on':'off')}catch(e){}draw();if(on){ac();S.wind();bgmStart()}else bgmStop()}}
 })();
