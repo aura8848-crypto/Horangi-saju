@@ -18,6 +18,7 @@
 <footer id="foot"></footer>
 <script src="common.js"></script>
 <script src="footer.js"></script>
+<script>var module={exports:{}};</script><script src="lib/fortune.js"></script><script>window.FORTUNE=module.exports;module={exports:{}};</script><script src="lib/gunghap.js"></script><script>window.GUNGHAP=module.exports;</script>
 <script>
 {
 const q=new URLSearchParams(location.search),$=i=>document.getElementById(i);
@@ -37,9 +38,28 @@ if(gh){
   hello=(st.nm||'손님')+', 복채 잘 받았네! 자, 봉인을 풀어 주지.';
 }
 body.paymentKey=q.get('paymentKey');body.orderId=q.get('orderId');body.amount=q.get('amount');
-fetch(new URL('api/confirm',location.href).href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-.then(r=>r.json().then(j=>({ok:r.ok,j})))
-.then(({ok,j})=>{
+let job;
+if(q.get('paid')==='1'){
+  // 페이앱 결제링크 모드: 결제 전에 저장해 둔 사주 정보로 풀이를 연다
+  let pd=null;try{pd=JSON.parse(localStorage.getItem('hr-pending')||'null')}catch(e){}
+  if(!pd)job=Promise.resolve({ok:false,j:{message:'결제 전에 본 사주 정보를 찾지 못했네. 결제하신 휴대폰·인터넷 앱에서 이 주소를 다시 눌러 주게.'}});
+  else{
+    const isGh=pd.mode==='gh';
+    if(isGh){st=pd;const biz=pd.type==='biz',TN={lover:'연인',couple:'부부',biz:'사업파트너'}[pd.type]||'';
+      KEYS=biz?[['love','함께 일하는 방식','cheer'],['fight','금이 가는 지점','warn'],['life','돈·운영 궁합','think'],['tip','함께 번창하는 비방','fight'],['months','2027 좋은 달','bless']]
+             :[['love','두 사람의 사랑 방식','warm'],['fight','다툼이 생기는 지점','warn'],['life','생활 궁합','think'],['tip','오래가는 비방','cheer'],['months','2027 좋은 달','bless']];
+      hello=(pd.an||'자네')+'님과 '+(pd.bn||'상대')+'님, 복채 잘 받았네! '+TN+' 궁합의 봉인을 풀어 주지.';
+      job=Promise.resolve({ok:true,j:{detail:GUNGHAP(pd.a,pd.b,pd.type)}});
+    }else{
+      KEYS=[['money','재물운 財','cheer'],['work','일·사업운 業','fight'],['love','인연운 緣','warm'],['health','건강운 康','warn'],['tip','2027 행운 비방','bless']];
+      if(pd.concern&&pd.concern!=='all'){KEYS.sort((x,y)=>(y[0]===pd.concern)-(x[0]===pd.concern))}
+      hello=(pd.nm||'손님')+', 복채 잘 받았네! 자, 봉인을 풀어 주지.';
+      job=Promise.resolve({ok:true,j:{detail:FORTUNE[pd.stem]}});
+    }
+  }
+}else job=fetch(new URL('api/confirm',location.href).href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+.then(r=>r.json().then(j=>({ok:r.ok,j})));
+job.then(({ok,j})=>{
   if(!ok)throw new Error(j.message);
   SFX('gong');$('dosa').src=FACE.bless;$('line').textContent=hello;
   const box=$('ctl');box.innerHTML='';

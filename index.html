@@ -296,6 +296,14 @@ async function runGh(kind){
 let widgets=null;
 async function openPay(){
   $('modal').classList.add('on');$('perr').textContent='';
+  if(window.PAYAPP_LINK){
+    try{localStorage.setItem('hr-pending',JSON.stringify(Object.assign({at:Date.now()},cur)))}catch(e){}
+    $('mT').textContent='복채 결제';$('payment-method').innerHTML='';$('agreement').innerHTML='';
+    $('perr').style.color='#1c1410';
+    $('perr').innerHTML='페이앱 결제창으로 넘어가네.<br>결제가 끝나면 나오는 <b style="color:#b3261e">「봉인이 풀린다네」 주소</b>를 꼭 눌러 주게.<br><small>※ 같은 휴대폰·같은 인터넷 앱에서 눌러야 풀이가 열려요</small>';
+    $('doPay').outerHTML='<a class="btn main" id="doPay" href="'+window.PAYAPP_LINK+'" style="width:100%;display:grid;place-items:center;text-decoration:none">1,000원 결제하러 가기</a>';
+    return;
+  }
   if(widgets)return;
   try{
     if(!window.TossPayments||!/^(test|live)_gck_/.test(window.TOSS_CLIENT_KEY||'')){$('mT').textContent='복채 창구 준비 중';$('perr').textContent='허허, 복채 받는 창구는 곧 열린다네! 그때까지는 무료 풀이를 마음껏 즐기게.';return}
