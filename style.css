@@ -116,3 +116,25 @@ footer a{color:var(--gold);margin-right:12px;display:inline-block;min-height:30p
 .ar{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3em;gap:8px;align-items:center;font-weight:700;font-size:16px}
 .ar i{display:block;height:14px;background:#e3cfa0;border-radius:7px;overflow:hidden}.ar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#e0b04a,#b3261e);transition:width 1s}
 .ar em{font-style:normal;color:var(--red);text-align:right;font-family:"Nanum Myeongjo",serif;font-weight:800}
+/* 봉인 버튼 */
+.sealwrap{text-align:center;margin-top:12px}.sealwrap p{margin:6px 0 0;font-size:15px;color:#6b5838}
+.bigseal{width:120px;height:120px;border-radius:14px;border:4px solid var(--red);background:radial-gradient(circle at 35% 30%,#fff3d6,#f6ead0 60%,#efdcb4);color:var(--red);font-family:"Song Myung",serif;font-size:64px;cursor:pointer;transform:rotate(-6deg);box-shadow:inset 0 0 0 4px #f6ead0,inset 0 0 0 7px var(--red),0 0 0 0 #e0b04a99;animation:sealPulse 1.4s ease-in-out infinite}
+@keyframes sealPulse{0%,100%{box-shadow:inset 0 0 0 4px #f6ead0,inset 0 0 0 7px var(--red),0 0 0 0 #e0b04aaa}50%{box-shadow:inset 0 0 0 4px #f6ead0,inset 0 0 0 7px var(--red),0 0 0 18px #e0b04a00;transform:rotate(-6deg) scale(1.05)}}
+/* 터지는 연출 */
+.burst{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle,#2a1a0acc,#0e1830f2 70%);overflow:hidden}
+.burst.out{animation:bOut .7s ease forwards}@keyframes bOut{to{opacity:0}}
+.burst .rays{position:absolute;width:160vmax;height:160vmax;background:repeating-conic-gradient(#ffe9a855 0 6deg,transparent 6deg 18deg);border-radius:50%;animation:spin 6s linear infinite,raysIn .6s .35s ease both;mask:radial-gradient(circle,#000 10%,transparent 60%);-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes raysIn{from{opacity:0;transform:scale(.2)}}
+.burst .flash{position:absolute;width:40px;height:40px;border-radius:50%;background:#fff8dc;box-shadow:0 0 120px 60px #ffd76a;animation:flash 1.2s .35s ease-out both}
+@keyframes flash{0%{transform:scale(0);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(14);opacity:0}}
+.burst .seal1{position:relative;width:130px;height:130px;animation:sIn .4s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes sIn{from{transform:scale(2.4) rotate(-20deg);opacity:0}}
+.burst .seal1 span{position:absolute;inset:0;display:grid;place-items:center;font-family:"Song Myung",serif;font-size:76px;color:var(--red);background:#f6ead0;border:4px solid var(--red);border-radius:14px;box-shadow:inset 0 0 0 4px #f6ead0,inset 0 0 0 7px var(--red)}
+.burst .h1{clip-path:polygon(0 0,58% 0,42% 100%,0 100%);animation:hL .9s .4s cubic-bezier(.5,0,.8,.4) forwards}
+.burst .h2{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%);animation:hR .9s .4s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes hL{to{transform:translate(-60vw,30vh) rotate(-80deg);opacity:0}}@keyframes hR{to{transform:translate(60vw,30vh) rotate(80deg);opacity:0}}
+.burst i{position:absolute;left:50%;top:50%;border-radius:50%;background:radial-gradient(#fff8dc,#e0b04a);box-shadow:0 0 10px #ffd76a;opacity:0;animation:pt 1.4s .38s ease-out forwards}
+@keyframes pt{0%{opacity:1;transform:translate(-50%,-50%) rotate(var(--a)) translateX(0)}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateX(var(--d))}}
+.burst .bt{position:absolute;bottom:22%;margin:0;font-family:"Nanum Brush Script",cursive;font-size:64px;color:#fff3d6;text-shadow:0 0 24px #ffb86a;animation:btIn .6s .9s ease both}
+@keyframes btIn{from{opacity:0;transform:translateY(20px) scale(.8)}}
+.card.rv{animation:rvIn .6s ease both}@keyframes rvIn{from{opacity:0;transform:translateY(16px)}}

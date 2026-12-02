@@ -44,6 +44,7 @@
 
 <footer id="foot"></footer>
 <script src="lib/engine.js"></script>
+<script>var module={exports:{}};</script><script src="lib/gunghap.js"></script><script>window.GUNGHAP=module.exports;</script>
 <script src="common.js"></script>
 <script src="footer.js"></script>
 <script>
@@ -330,6 +331,44 @@ async function runGh(kind){
   $('pay').onclick=openPay;$('again').onclick=()=>location.reload();
 }
 
+// ===== 봉인 해제 연출 + 그 자리에서 풀이 펼치기 =====
+async function burst(){
+  $('modal').classList.remove('on');
+  const o=document.createElement('div');o.className='burst';
+  let parts='';for(let i=0;i<46;i++){const a=Math.random()*360,d=140+Math.random()*260,s=4+Math.random()*9;parts+=`<i style="--a:${a}deg;--d:${d}px;width:${s}px;height:${s}px;animation-delay:${(Math.random()*.25).toFixed(2)}s"></i>`}
+  o.innerHTML=`<div class="rays"></div><div class="flash"></div><div class="seal1"><span class="h1">封</span><span class="h2">封</span></div>${parts}<p class="bt">봉인 해제!</p>`;
+  document.body.appendChild(o);
+  SFX('dung');setTimeout(()=>SFX('gong'),450);setTimeout(()=>SFX('sparkle'),700);setTimeout(()=>SFX('wind'),900);
+  if(navigator.vibrate)try{navigator.vibrate([60,40,120])}catch(e){}
+  await wait(2300);o.classList.add('out');setTimeout(()=>o.remove(),700);
+  reveal();
+}
+function bold(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+async function reveal(){
+  const gh=cur.mode==='gh';let det,keys,hello;
+  if(gh){const biz=cur.type==='biz';det=GUNGHAP(cur.a,cur.b,cur.type);
+    keys=biz?[['love','함께 일하는 방식','cheer'],['fight','더 단단해지는 비결','warn'],['life','돈·운영 궁합','think'],['tip','함께 번창하는 비방','fight'],['months','2027 좋은 달','bless']]
+            :[['love','두 사람의 사랑 방식','warm'],['fight','더 깊어지는 비결','warn'],['life','생활 궁합','think'],['tip','오래가는 비방','cheer'],['months','2027 좋은 달','bless']];
+    hello=`**${cur.an}**님과 **${cur.bn}**님, 복채 잘 받았네! 봉인이 풀렸으니 두 사람의 인연을 낱낱이 풀어 주지.`;
+  }else{det=SAJU.detail(cur.P,cur.g,cur.bd);
+    keys=[['money','재물운 財','cheer'],['work','일·사업운 業','fight'],['love','인연운 緣','warm'],['health','건강운 康','warn'],['dae','대운 10년 흐름','meditate'],['tip','개운법 (용신 비방)','bless'],['samjae','삼재 비책','comfort']];
+    if(cur.concern&&cur.concern!=='all')keys.sort((x,y)=>(y[0]===cur.concern)-(x[0]===cur.concern));
+    hello=`**${cur.nm}**, 복채 잘 받았네! 봉인이 풀렸으니 자네의 2027년을 낱낱이 풀어 주지.`;}
+  try{localStorage.setItem('hr-pending',JSON.stringify(Object.assign({at:Date.now()},cur)))}catch(e){}
+  face('bless');
+  let html='';
+  if(det.areas){const AR=det.areas,AL=[['money','💰 재물운'],['work','💼 직업·사업운'],['love','💞 연애·인연운'],['health','🌿 건강운']];
+    html+=`<div class="areas">${AL.map(([k,n])=>`<div class="ar"><span>${n}</span><i><b data-w="${AR[k]}"></b></i><em>${AR[k]}%</em></div>`).join('')}</div>`}
+  keys.forEach(([k,t,f])=>{if(typeof det[k]==='string'&&det[k])html+=`<div class="card rv"><img alt="" src="${FACE[f]}"><div><h3>${t}</h3><p>${bold(det[k])}</p></div></div>`});
+  if(Array.isArray(det.months))html+=`<h3 class="mh">2027 월별 운세 (절기 기준)</h3><div class="mlist">${det.months.map(m=>`<div><b>${esc(m.label)}</b><span class="st">${'★'.repeat(m.star)}${'☆'.repeat(5-m.star)}</span><p>${esc(m.hg+'월 · '+m.text)}</p></div>`).join('')}</div>`;
+  html+=`<p class="note">명리학을 바탕으로 한 참고용 콘텐츠이며, 미래나 관계를 단정하거나 보장하지 않습니다.</p><button class="link" id="again2">처음부터 다시 보기</button>`;
+  ctl.innerHTML='';await type(hello);
+  ctl.innerHTML=html;$('again2').onclick=()=>location.reload();
+  setTimeout(()=>ctl.querySelectorAll('.ar b').forEach(x=>x.style.width=x.dataset.w+'%'),80);
+  ctl.querySelectorAll('.rv').forEach((c,i)=>c.style.animationDelay=(i*.12)+'s');
+  $('scroll').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
 let widgets=null;
 async function openPay(){
   $('modal').classList.add('on');$('perr').textContent='';
@@ -340,10 +379,11 @@ async function openPay(){
     $('perr').innerHTML='페이앱 결제창으로 넘어가네.<br>결제가 끝나면 나오는 <b style="color:#b3261e">「봉인이 풀린다네」 주소</b>를 꼭 눌러 주게.<br><small>※ 같은 휴대폰·같은 인터넷 앱에서 눌러야 풀이가 열려요</small>';
     $('perr').innerHTML='① 아래 버튼을 누르면 <b style="color:#b3261e">페이앱 결제창이 새 창</b>으로 열리네.<br>② 결제를 마치면 그 창을 닫고 <b style="color:#b3261e">이 화면으로 돌아와</b> 봉인을 풀게.';
     $('doPay').outerHTML='<a class="btn main" id="doPay" href="'+window.PAYAPP_LINK+'" target="_blank" rel="noopener" style="width:100%;display:grid;place-items:center;text-decoration:none">1,000원 결제하러 가기</a>';
-    const showDone=()=>{if($('paidBtn'))return;const a=document.createElement('a');a.id='paidBtn';a.className='btn main';a.href='success.html?paid=1';
-      a.style.cssText='width:100%;display:grid;place-items:center;text-decoration:none;margin-top:10px;background:#1f7a4d;box-shadow:inset 0 0 0 3px #1f7a4d,inset 0 0 0 5px #bfe8cf';
-      a.textContent='✅ 결제 마쳤네! 봉인 풀기';$('doPay').after(a);
-      $('perr').innerHTML='결제를 마쳤으면 <b style="color:#1f7a4d">초록 버튼</b>을 눌러 봉인을 풀게!<br><small>아직이면 빨간 버튼으로 결제부터 하게.</small>';SFX('sparkle')};
+    const showDone=()=>{if($('sealBtn'))return;
+      $('perr').innerHTML='결제를 마쳤으면 <b style="color:#b3261e">봉인을 눌러</b> 풀게!';
+      const w=document.createElement('div');w.className='sealwrap';
+      w.innerHTML='<button type="button" id="sealBtn" class="bigseal" aria-label="봉인 풀기"><span>封</span></button><p>꾸욱 눌러 봉인을 푸시게</p>';
+      $('doPay').after(w);$('sealBtn').onclick=burst;SFX('sparkle')};
     $('doPay').addEventListener('click',()=>{setTimeout(showDone,1500)});
     document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('modal').classList.contains('on')&&$('doPay')&&$('doPay').tagName==='A')showDone()});
     return;
