@@ -18,6 +18,7 @@
 <footer id="foot"></footer>
 <script src="common.js"></script>
 <script src="footer.js"></script>
+<script src="lib/engine.js"></script>
 <script>var module={exports:{}};</script><script src="lib/fortune.js"></script><script>window.FORTUNE=module.exports;module={exports:{}};</script><script src="lib/gunghap.js"></script><script>window.GUNGHAP=module.exports;</script>
 <script>
 {
@@ -32,7 +33,7 @@ if(gh){
          :[['love','두 사람의 사랑 방식','warm'],['fight','다툼이 생기는 지점','warn'],['life','생활 궁합','think'],['tip','오래가는 비방','cheer'],['months','2027 좋은 달','bless']];
   hello=(st.an||'자네')+'님과 '+(st.bn||'상대')+'님, 복채 잘 받았네! '+TN+' 궁합의 봉인을 풀어 주지.';
 }else{
-  body={product:'saju',stem:q.get('s')};
+  body={product:'saju',stem:q.get('s'),p:(st.P||[]).join(','),g:st.g,b:st.bd?[st.bd.y,st.bd.m,st.bd.d].join(','):''};
   KEYS=[['money','재물운 財','cheer'],['work','일·사업운 業','fight'],['love','인연운 緣','warm'],['health','건강운 康','warn'],['tip','2027 행운 비방','bless']];
   if(st.concern&&st.concern!=='all'){KEYS.sort((x,y)=>(y[0]===st.concern)-(x[0]===st.concern))}
   hello=(st.nm||'손님')+', 복채 잘 받았네! 자, 봉인을 풀어 주지.';
@@ -51,10 +52,10 @@ if(q.get('paid')==='1'){
       hello=(pd.an||'자네')+'님과 '+(pd.bn||'상대')+'님, 복채 잘 받았네! '+TN+' 궁합의 봉인을 풀어 주지.';
       job=Promise.resolve({ok:true,j:{detail:GUNGHAP(pd.a,pd.b,pd.type)}});
     }else{
-      KEYS=[['money','재물운 財','cheer'],['work','일·사업운 業','fight'],['love','인연운 緣','warm'],['health','건강운 康','warn'],['tip','2027 행운 비방','bless']];
+      KEYS=pd.P?[['money','재물운 財','cheer'],['work','일·사업운 業','fight'],['love','인연운 緣','warm'],['health','건강운 康','warn'],['dae','대운 10년 흐름','meditate'],['tip','개운법 (용신 비방)','bless'],['samjae','삼재 비책','comfort']]:[['money','재물운 財','cheer'],['work','일·사업운 業','fight'],['love','인연운 緣','warm'],['health','건강운 康','warn'],['tip','2027 행운 비방','bless']];
       if(pd.concern&&pd.concern!=='all'){KEYS.sort((x,y)=>(y[0]===pd.concern)-(x[0]===pd.concern))}
       hello=(pd.nm||'손님')+', 복채 잘 받았네! 자, 봉인을 풀어 주지.';
-      job=Promise.resolve({ok:true,j:{detail:FORTUNE[pd.stem]}});
+      job=Promise.resolve({ok:true,j:{detail:pd.P?SAJU.detail(pd.P,pd.g,pd.bd):FORTUNE[pd.stem]}});
     }
   }
 }else job=fetch(new URL('api/confirm',location.href).href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
@@ -63,7 +64,11 @@ job.then(({ok,j})=>{
   if(!ok)throw new Error(j.message);
   SFX('gong');$('dosa').src=FACE.bless;$('line').textContent=hello;
   const box=$('ctl');box.innerHTML='';
-  KEYS.forEach(([k,title,f])=>{const c=document.createElement('div');c.className='card';c.innerHTML='<img alt="" src="'+FACE[f]+'"><div><h3></h3><p></p></div>';c.querySelector('h3').textContent=title;c.querySelector('p').textContent=j.detail[k];box.appendChild(c)});
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),bold=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  KEYS.forEach(([k,title,f])=>{if(!j.detail[k])return;const c=document.createElement('div');c.className='card';c.innerHTML='<img alt="" src="'+FACE[f]+'"><div><h3></h3><p>'+bold(j.detail[k])+'</p></div>';c.querySelector('h3').textContent=title;box.appendChild(c)});
+  if(j.detail.months){const h=document.createElement('h3');h.className='mh';h.textContent='2027 월별 운세 (절기 기준)';box.appendChild(h);
+    const ml=document.createElement('div');ml.className='mlist';
+    ml.innerHTML=j.detail.months.map(m=>'<div><b>'+esc(m.label)+'</b><span class="st">'+'★'.repeat(m.star)+'☆'.repeat(5-m.star)+'</span><p>'+esc(m.hg+'월 · '+m.text)+'</p></div>').join('');box.appendChild(ml)}
   const end=document.createElement('p');end.className='note';end.textContent='명리학을 바탕으로 한 참고용 콘텐츠이며, 미래나 관계를 단정하거나 보장하지 않습니다.';box.appendChild(end);
   if(j.receipt){const a=document.createElement('a');a.href=j.receipt;a.className='link';a.style.display='block';a.style.textAlign='center';a.textContent='영수증 보기';box.appendChild(a)}
 })

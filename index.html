@@ -43,6 +43,7 @@
 </div></div>
 
 <footer id="foot"></footer>
+<script src="lib/engine.js"></script>
 <script src="common.js"></script>
 <script src="footer.js"></script>
 <script>
@@ -143,12 +144,18 @@ async function run(){
     `<select id="hh" aria-label="태어난 시간"><option value="-1">모름</option>${HN.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select><button class="btn main" id="ok">다 됐어요</button>`,
     r=>{$('ok').onclick=()=>r(+$('hh').value)});
 
+  const gd=await ask('smile','남자인가, 여자인가? 대운의 방향이 달라지니 꼭 알아야 하네.',
+    `<div class="choices"><button class="btn" data-g="M">👨 남자</button><button class="btn" data-g="F">👩 여자</button></div>`,
+    r=>{ctl.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>r(b.dataset.g))});
+
   const cc=await ask('warm','그래, 요즘 제일 마음 쓰이는 게 무엇인가?',
     `<div class="choices"><button class="btn" data-c="money">💰 돈·재물</button><button class="btn" data-c="work">💼 일·사업</button><button class="btn" data-c="love">💞 사람·인연</button><button class="btn" data-c="health">🌿 건강</button><button class="btn" data-c="all" style="grid-column:1/-1">🐯 그냥 전부 다요!</button></div>`,
     r=>{ctl.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>r(b.dataset.c))});
   cur.concern=cc;
 
   const R=calc(bd.y,bd.m,bd.d,hb);cur.stem=R.d[0];
+  cur.P=[R.y[0],R.y[1],R.m[0],R.m[1],R.d[0],R.d[1],R.h?R.h[0]:-1,R.h?R.h[1]:-1];cur.g=gd;cur.bd={y:bd.y,m:bd.m,d:bd.d};
+  const A=SAJU.analyze(cur.P,gd,cur.bd);
   try{sessionStorage.setItem('hr-saju',JSON.stringify(cur))}catch(e){}
 
   face('meditate');ctl.innerHTML=`<div class="pillars" id="pls">${tile('시주',R.h)+tile('일주 · 나',R.d,1)+tile('월주',R.m)+tile('연주',R.y)}</div>`;
@@ -161,31 +168,54 @@ async function run(){
   SFX('gong');
   await say('wow',`오호! 자네는 **${SH[R.d[0]]}(${S[R.d[0]]})** 일간, **${k.img}** 같은 사람이구먼!`,true);
   await say('smile',k.t,true);
-  await say('cheer',`자네의 큰 장점은 **${k.good}**일세. 이건 누구도 못 따라오지.`,true);
-  await say('warn',`다만 조심할 점은 **${k.care}**이야. 알고 있으면 반은 막은 셈이네.`,true);
 
-  const cnt=[0,0,0,0,0];[R.y,R.m,R.d,R.h].forEach(p=>{if(p){cnt[Math.floor(p[0]/2)]++;cnt[BE[p[1]]]++}});
-  const tot=cnt.reduce((a,b)=>a+b,0),mx=Math.max(...cnt),strong=cnt.indexOf(mx),zero=cnt.map((c,i)=>c===0?EN[i]:null).filter(Boolean);
+  // 신강·신약
+  ctl.innerHTML=`<div class="tipbox"><b>나를 돕는 기운 ${A.help}%</b><div class="meter"><i style="width:${A.help}%"></i></div><span>${A.strength==='strong'?'신강(身強) — 기운이 넉넉한 사주':A.strength==='weak'?'신약(身弱) — 기운이 섬세한 사주':'중화(中和) — 기운이 고른 사주'}</span></div>`;
+  await say('think',A.strengthText,true);
+  // 십신
+  ctl.innerHTML=`<div class="gods">${A.groupNames.map((n,i)=>`<div class="${i===A.strongG?'hot':A.groupCnt[i]===0?'zero':''}"><b>${n}</b><span>${A.groupCnt[i]}</span></div>`).join('')}</div><p class="note" style="margin:4px 0 0">비겁=나·동료 · 식상=재주 · 재성=재물 · 관성=명예 · 인성=배움</p>`;
+  await say('cheer',`자네 사주에서 가장 센 기운은 **${A.groupNames[A.strongG]}**일세. ${A.strongText}`,true);
+  if(A.zeroText)await say('warn',A.zeroText,true);
+
+  // 오행
+  const cnt=A.el,tot=cnt.reduce((a,b)=>a+b,0);
   ctl.innerHTML=`<div class="bars">${cnt.map((c,i)=>`<div class="bar"><span style="color:${EC[i]}">${EN[i]}</span><i><b style="width:0;background:${EC[i]}" data-w="${c/tot*100}"></b></i><span>${c}</span></div>`).join('')}</div>`;
   setTimeout(()=>ctl.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%'),60);
-  await say('think',`흠… 자네 사주엔 **${EN[strong]}** 기운이 가장 넉넉하구먼.`+(zero.length?` **${zero.join(', ')}** 기운은 비어 있으니, 사람과 습관으로 채워 가면 되네.`:' 다섯 기운이 고루 있어 균형이 좋구먼.'),true);
+  // 용신 (무료 비방)
+  await say('think',`흠… 이 오행을 보니, 자네에게 **약이 되는 기운(용신)은 ${A.yongName}**이고, **넘치면 탈이 나는 기운은 ${A.giName}**일세.`,true);
+  const Y=A.yongTip;
+  ctl.innerHTML=`<div class="tipbox"><b>${A.yongName} 기운 채우는 비방</b><span>🎨 행운의 색: ${Y.c}<br>🧭 좋은 방향: ${Y.d}<br>🔢 행운의 숫자: ${Y.n}<br>🌿 좋은 습관: ${Y.h}</span></div>`;SFX('sparkle');
+  await say('warm','이건 내가 공짜로 알려 주는 비방일세. 오늘부터 하나씩 해 보게.',true);
 
-  const weak=zero.length?cnt.indexOf(0):cnt.indexOf(Math.min(...cnt));
-  ctl.innerHTML=`<div class="tipbox"><b>${EN[weak]} 기운 채우는 비방</b><span>${EL_TIP[weak]}</span></div>`;SFX('sparkle');
-  await say('warm',`모자란 **${EN[weak]}** 기운은 이렇게 채워 보게. 이건 내가 공짜로 알려 주는 비방일세.`,true);
+  // 띠·삼재
   const [tf,tt]=tti(R.y[1]);
-  ctl.innerHTML=`<div class="tipbox"><b>${ANI[R.y[1]]}띠 × 2027 양띠 해</b><span>입춘 기준으로 본 자네의 띠일세.</span></div>`;
+  ctl.innerHTML=`<div class="tipbox"><b>${ANI[R.y[1]]}띠 × 2027 양띠 해</b><span>입춘 기준으로 본 자네의 띠일세.${A.samjae?'<br>⚠️ 2027년 삼재띠: 토끼·양·돼지':''}</span></div>`;
   await say(tf,tt,true);
+  if(A.samjae)await say('warn',`그리고 ${ANI[R.y[1]]}띠는 2027년이 **날삼재(나가는 삼재)**일세. 삼재의 마지막 해라, 새로 벌이기보다 정리하고 마무리하면 오히려 복이 되네.`,true);
+
+  // 대운 맛보기
+  if(A.dae&&A.dae.cur){
+    ctl.innerHTML=`<div class="daeun">${A.dae.list.slice(0,8).map(x=>`<div class="${A.dae.cur&&x.age===A.dae.cur.age?'now':''}"><small>${x.age}세</small><b>${x.hg}</b><small>${x.god}</small></div>`).join('')}</div>`;
+    await say('meditate',`그리고 자네는 지금 **${A.dae.cur.age}세부터 시작된 ${A.dae.cur.hg} 대운**을 지나고 있구먼. 10년마다 바뀌는 큰 흐름이지… 이 10년의 이야기는 따로 풀어 주겠네.`,true);
+  }
+
   ctl.innerHTML=`<div class="cut"><span class="sfx">두둥!</span><img src="${FACE.fight}" alt=""><div class="bub">2027년은<br>붉은 양의 해,<br>정미년(丁未年)!</div></div>`;
   SFX('dung');
   await say('fight','내년은 불(火)과 흙(土)의 기운이 훨훨 타오르는 해일세.',true);
-  await say('cheer','그래서 자네의 2027년 총운은…');
-  await say('laugh',k.total);
-  const M=months(R.d[1]);
-  ctl.innerHTML=`<div class="mons"><div><b>기운이 열리는 달</b>${M.good.map(m=>`<span class="mg">${m}</span>`).join('')}</div><div><b>한 박자 쉬어 갈 달</b><span class="mb">${M.bad}</span></div><p class="note" style="margin:4px 0 0">절기 기준이라 그달 초순(4~8일쯤)부터 바뀌네.</p></div>`;
+
+  // 2027 운세 지수
+  face('meditate');ctl.innerHTML=`<div class="score"><div class="ring" id="ring"><b id="scn">0</b><small>점</small></div><p class="grade">2027 운세 지수</p></div>`;
+  await type('자, 자네의 2027년 운세 지수를 짚어 보겠네…');
+  SFX('dung');for(let v=0;v<=A.seun.score;v+=2){$('scn').textContent=v;$('ring').style.setProperty('--p',v);await wait(16)}
+  $('scn').textContent=A.seun.score;$('ring').style.setProperty('--p',A.seun.score);SFX('gong');
+  await wait(300);await next();
+  await say(A.seun.good?'laugh':'think',A.seun.text+(A.seun.good?' 자네에게 잘 맞는 기운이니 힘차게 움직여 보게!':' 자네에게는 조금 버거운 기운이니, 욕심보다 다지기에 힘쓰게.'),true);
+
+  // 좋은 달·조심할 달 (맛보기)
+  ctl.innerHTML=`<div class="mons"><div><b>기운이 열리는 달</b>${A.best.map(m=>`<span class="mg">${m}</span>`).join('')}</div><div><b>한 박자 쉬어 갈 달</b><span class="mb">${A.worst}</span></div><p class="note" style="margin:4px 0 0">절기 기준이라 그달 초순(4~8일쯤)부터 바뀌네.</p></div>`;
   SFX('sparkle');
-  await say('fight',`2027년 자네에게 기운이 열리는 달은 **${M.good.join(', ')}**일세. 중요한 일은 이때 힘을 실어 보게.`,true);
-  await say('warn',`**${M.bad}**은 자네 일주와 부딪히는 달이라, 큰 결정은 한 번 더 생각하게나.`,true);
+  await say('fight',`2027년 자네에게 기운이 가장 크게 열리는 달은 **${A.best.join(', ')}**일세. 중요한 일은 이때 힘을 실어 보게.`,true);
+  await say('warn',`**${A.worst}**은 가장 조심할 달이니, 큰 결정은 한 번 더 생각하게나.`,true);
 
   ctl.innerHTML='';
   await say('meditate',`가만있어 보게… 자네가 궁금해한 **${CONCERN[cc]}**을 들여다보니, ${TEASE[cc]}`);
@@ -193,7 +223,7 @@ async function run(){
   face('play');SFX('sparkle');
   ctl.innerHTML=`<div class="seal"><span class="stamp" aria-hidden="true">封</span>
     <p class="sealt">영성쌤의 <b>50년 내공</b>이 담긴<br>2027 상세풀이</p>
-    <ul class="inside"><li><b>재물운</b> 돈이 새는 곳과 들어오는 길</li><li><b>일·사업운</b> 힘을 실을 때와 쉬어 갈 때</li><li><b>인연운</b> 곁에 둘 사람, 조심할 사람</li><li><b>건강운</b> 올해 아껴야 할 몸의 자리</li><li><b>행운 비방</b> 행운의 색·숫자·작은 습관</li></ul>
+    <ul class="inside"><li><b>재물·일·인연·건강</b> 2027년 네 가지 운을 하나씩</li><li><b>대운 10년 흐름</b> 지금 지나는 대운의 이야기</li><li><b>12개월 월별 운세</b> 달마다 별점과 한 줄 비책</li><li><b>개운법</b> 용신으로 보는 색·방향·음식·일</li>${A.samjae?'<li><b>삼재 비책</b> 날삼재를 복으로 바꾸는 법</li>':''}</ul>
     <dl class="prod"><dt>상품</dt><dd>2027 신년운세 상세풀이</dd><dt>가격</dt><dd>1,000원</dd><dt>제공</dt><dd>결제 즉시 이 화면에서 열람 (배송 없음)</dd><dt>환불</dt><dd><a href="refund.html">환불정책 보기</a></dd></dl>
     <button class="btn main" id="pay" style="width:100%">1,000원 복채로 봉인 풀기</button>
     <button class="link" id="again">처음부터 다시 보기</button></div>
