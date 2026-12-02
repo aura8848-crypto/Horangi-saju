@@ -310,7 +310,7 @@ $('close').onclick=()=>$('modal').classList.remove('on');
 $('doPay').onclick=async()=>{
   const gh=cur.mode==='gh';
   try{await widgets.requestPayment({orderId:'HR'+Date.now()+Math.random().toString(36).slice(2,8),orderName:gh?GT[cur.type].n+' 궁합 상세풀이':'2027 신년운세 상세풀이',
-    successUrl:location.origin+(gh?'/success.html?p=gh':'/success.html?s='+cur.stem),failUrl:location.origin+'/fail.html'})}
+    successUrl:new URL(gh?'success.html?p=gh':'success.html?s='+cur.stem,location.href).href,failUrl:new URL('fail.html',location.href).href})}
   catch(e){$('perr').textContent=e.message||'결제가 취소되었어요.'}
 };
 

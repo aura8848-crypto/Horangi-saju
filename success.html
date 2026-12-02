@@ -37,7 +37,7 @@ if(gh){
   hello=(st.nm||'손님')+', 복채 잘 받았네! 자, 봉인을 풀어 주지.';
 }
 body.paymentKey=q.get('paymentKey');body.orderId=q.get('orderId');body.amount=q.get('amount');
-fetch('/api/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+fetch(new URL('api/confirm',location.href).href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
 .then(r=>r.json().then(j=>({ok:r.ok,j})))
 .then(({ok,j})=>{
   if(!ok)throw new Error(j.message);
