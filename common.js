@@ -39,39 +39,48 @@
     var out=c.createGain();out.gain.value=0;out.connect(c.destination);
     out.gain.linearRampToValueAtTime(.55,c.currentTime+4);
     // 메아리
-    var dl=c.createDelay(2),fb=c.createGain(),dlf=c.createBiquadFilter();dl.delayTime.value=.42;fb.gain.value=.38;dlf.type='lowpass';dlf.frequency.value=1800;
+    var dl=c.createDelay(2),fb=c.createGain(),dlf=c.createBiquadFilter();dl.delayTime.value=.62;fb.gain.value=.48;dlf.type='lowpass';dlf.frequency.value=1300;
     dl.connect(dlf).connect(fb).connect(dl);dlf.connect(out);
     var nodes=[];
     // 낮은 울림(드론): D2·A2·D3, 천천히 숨 쉬듯
-    [[73.42,.05],[110,.03],[146.83,.018]].forEach(function(f,i){
+    [[73.42,.065],[73.9,.03],[110,.032],[146.83,.014]].forEach(function(f,i){
       var o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();
       o.type=i?'sine':'triangle';o.frequency.value=f[0];g.gain.value=f[1];
-      l.frequency.value=.05+i*.03;lg.gain.value=f[1]*.6;l.connect(lg).connect(g.gain);
+      l.frequency.value=.025+i*.012;lg.gain.value=f[1]*.6;l.connect(lg).connect(g.gain);
       o.connect(g).connect(out);o.start();l.start();nodes.push(o,l);
     });
     // 바람 소리
     var n=c.sampleRate*3,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;
     var ws=c.createBufferSource();ws.buffer=b;ws.loop=true;var wf=c.createBiquadFilter();wf.type='bandpass';wf.Q.value=.7;wf.frequency.value=500;
     var wl=c.createOscillator(),wlg=c.createGain();wl.frequency.value=.07;wlg.gain.value=300;wl.connect(wlg).connect(wf.frequency);
-    var wg=c.createGain();wg.gain.value=.022;ws.connect(wf).connect(wg).connect(out);ws.start();wl.start();nodes.push(ws,wl);
+    var wg=c.createGain();wg.gain.value=.014;ws.connect(wf).connect(wg).connect(out);ws.start();wl.start();nodes.push(ws,wl);
     // 가야금 퉁김
-    var SC=[293.66,349.23,392,440,523.25,587.33,698.46],last=2;
+    var SC=[146.83,174.61,196,220,261.63,293.66,349.23,392,440],last=4;
     function pluck(f,t,v){
       var o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();
       o.type='triangle';o2.type='sine';o.frequency.setValueAtTime(f*1.012,t);o.frequency.exponentialRampToValueAtTime(f,t+.08);o2.frequency.value=f*2;
       // 농현(떨림)
       var vb=c.createOscillator(),vg=c.createGain();vb.frequency.value=5.5;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(f*.012,t+.6);vb.connect(vg);vg.connect(o.frequency);
       lp.type='lowpass';lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(700,t+1.5);
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+3);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+4.5);
       var g2=c.createGain();g2.gain.value=.25;o2.connect(g2).connect(g);
       o.connect(g);g.connect(lp);lp.connect(out);lp.connect(dl);
-      o.start(t);o2.start(t);vb.start(t);o.stop(t+3.1);o2.stop(t+3.1);vb.stop(t+3.1);
+      o.start(t);o2.start(t);vb.start(t);o.stop(t+4.6);o2.stop(t+4.6);vb.stop(t+4.6);
+    }
+    // 싱잉볼: 명상할 때 울리는 그릇 소리 (맥놀이로 웅웅 길게)
+    function bowl(t){
+      var base=[220,233.08,196][Math.floor(Math.random()*3)];
+      [[1,.05],[1.006,.04],[2.71,.018],[5.4,.006]].forEach(function(h){
+        var o=c.createOscillator(),g=c.createGain();o.frequency.value=base*h[0];
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(h[1],t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+9);
+        o.connect(g);g.connect(out);g.connect(dl);o.start(t);o.stop(t+9.1);
+      });
     }
     function phrase(){
-      if(!bg)return;var t=c.currentTime+.05,k=2+Math.floor(Math.random()*3);
-      for(var i=0;i<k;i++){last=Math.max(0,Math.min(SC.length-1,last+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));pluck(SC[last],t,.09+Math.random()*.05);t+=.32+Math.random()*.5}
-      if(Math.random()<.18){[110,220,331].forEach(function(f,j){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05/(j+1),t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+5);o.connect(g).connect(out);o.start(t);o.stop(t+5.1)})}
-      bg.timer=setTimeout(phrase,(t-c.currentTime)*1000+1600+Math.random()*2600);
+      if(!bg)return;var t=c.currentTime+.05,k=1+Math.floor(Math.random()*3);
+      for(var i=0;i<k;i++){last=Math.max(0,Math.min(SC.length-1,last+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));pluck(SC[last],t,.07+Math.random()*.04);t+=.7+Math.random()*.9}
+      if(Math.random()<.35)bowl(t+1.2);if(Math.random()<.12){[110,220,331].forEach(function(f,j){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05/(j+1),t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+5);o.connect(g).connect(out);o.start(t);o.stop(t+5.1)})}
+      bg.timer=setTimeout(phrase,(t-c.currentTime)*1000+3200+Math.random()*3800);
     }
     bg={out:out,nodes:nodes};bg.timer=setTimeout(phrase,1200);
   }
