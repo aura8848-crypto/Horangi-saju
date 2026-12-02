@@ -112,3 +112,7 @@ footer a{color:var(--gold);margin-right:12px;display:inline-block;min-height:30p
 .mlist{display:grid;gap:6px}.mlist div{background:#fffaf0;border:1px solid #d6bf8e;padding:8px 10px;display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:2px 10px;align-items:baseline}
 .mlist b{font-family:"Nanum Myeongjo",serif;color:var(--red)}.mlist .st{color:#c9962b;letter-spacing:1px}.mlist p{grid-column:1/-1;margin:0;font-size:16px;word-break:keep-all}
 .mh{font-family:"Nanum Myeongjo",serif;font-weight:800;color:var(--red);font-size:20px;margin:16px 0 6px;text-align:center}
+.areas{display:grid;gap:8px;background:#fffaf0;border:1px solid #d6bf8e;padding:12px 14px}
+.ar{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3em;gap:8px;align-items:center;font-weight:700;font-size:16px}
+.ar i{display:block;height:14px;background:#e3cfa0;border-radius:7px;overflow:hidden}.ar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#e0b04a,#b3261e);transition:width 1s}
+.ar em{font-style:normal;color:var(--red);text-align:right;font-family:"Nanum Myeongjo",serif;font-weight:800}

@@ -209,13 +209,20 @@ async function run(){
   SFX('dung');for(let v=0;v<=A.seun.score;v+=2){$('scn').textContent=v;$('ring').style.setProperty('--p',v);await wait(16)}
   $('scn').textContent=A.seun.score;$('ring').style.setProperty('--p',A.seun.score);SFX('gong');
   await wait(300);await next();
-  await say(A.seun.good?'laugh':'think',A.seun.text+(A.seun.good?' 자네에게 잘 맞는 기운이니 힘차게 움직여 보게!':' 자네에게는 조금 버거운 기운이니, 욕심보다 다지기에 힘쓰게.'),true);
+  await say(A.seun.good?'laugh':'think',A.seun.text+(A.seun.good?' 자네에게 꼭 맞는 기운이니 힘차게 움직여 보게!':' 한 걸음씩 다져 가면 하반기로 갈수록 운이 활짝 피어나네.'),true);
+
+  // 분야별 운세 지수
+  const AR=A.areas,AL=[['money','💰 재물운'],['work','💼 직업·사업운'],['love','💞 연애·인연운'],['health','🌿 건강운']];
+  ctl.innerHTML=`<div class="areas">${AL.map(([k,n])=>`<div class="ar"><span>${n}</span><i><b data-w="${AR[k]}"></b></i><em>${AR[k]}%</em></div>`).join('')}</div>`;
+  setTimeout(()=>ctl.querySelectorAll('.ar b').forEach(x=>x.style.width=x.dataset.w+'%'),60);SFX('sparkle');
+  const topA=AL.slice().sort((x,y)=>AR[y[0]]-AR[x[0]])[0];
+  await say('cheer',`분야별로 보면 **${topA[1].slice(2)}이 ${AR[topA[0]]}%**로 가장 크게 빛나는구먼! 2027년엔 이 기운을 앞세우게.`,true);
 
   // 좋은 달·조심할 달 (맛보기)
-  ctl.innerHTML=`<div class="mons"><div><b>기운이 열리는 달</b>${A.best.map(m=>`<span class="mg">${m}</span>`).join('')}</div><div><b>한 박자 쉬어 갈 달</b><span class="mb">${A.worst}</span></div><p class="note" style="margin:4px 0 0">절기 기준이라 그달 초순(4~8일쯤)부터 바뀌네.</p></div>`;
+  ctl.innerHTML=`<div class="mons"><div><b>기운이 열리는 달</b>${A.best.map(m=>`<span class="mg">${m}</span>`).join('')}</div><div><b>숨 고르며 힘을 모을 달</b><span class="mb">${A.worst}</span></div><p class="note" style="margin:4px 0 0">절기 기준이라 그달 초순(4~8일쯤)부터 바뀌네.</p></div>`;
   SFX('sparkle');
   await say('fight',`2027년 자네에게 기운이 가장 크게 열리는 달은 **${A.best.join(', ')}**일세. 중요한 일은 이때 힘을 실어 보게.`,true);
-  await say('warn',`**${A.worst}**은 가장 조심할 달이니, 큰 결정은 한 번 더 생각하게나.`,true);
+  await say('smile',`**${A.worst}**은 숨을 고르며 힘을 모으는 달일세. 큰 결정은 잠시 미루면 다음 달이 더 크게 열리네.`,true);
 
   ctl.innerHTML='';
   await say('meditate',`가만있어 보게… 자네가 궁금해한 **${CONCERN[cc]}**을 들여다보니, ${TEASE[cc]}`);
@@ -296,16 +303,16 @@ async function runGh(kind){
   setTimeout(()=>ctl.querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w+'%'),60);
   await say('warm',fill||`두 사람 모두 **${EN[wk]}** 기운이 적구먼. 함께 채워 가면 되네.`,true);
 
-  let sc=60+{hap:20,give:14,get:14,bihwa:8,lead:-4,led:-4}[sr]+{yukhap:12,samhap:9,chung:-8,wonjin:-6,hyeong:-4,same:3,none:4}[br]+{yukhap:6,samhap:5,chung:-4,wonjin:-3,hyeong:-2,same:2,none:2}[yr];
-  let bonus=0;for(let i=0;i<5;i++){if((ca[i]===0&&cb[i]>=1)||(cb[i]===0&&ca[i]>=1))bonus+=3}sc+=Math.min(bonus,9);sc=Math.max(48,Math.min(98,sc));
+  let sc=72+{hap:16,give:14,get:14,bihwa:8,lead:-4,led:-4}[sr]+{yukhap:12,samhap:9,chung:-8,wonjin:-6,hyeong:-4,same:3,none:4}[br]+{yukhap:6,samhap:5,chung:-4,wonjin:-3,hyeong:-2,same:2,none:2}[yr];
+  let bonus=0;for(let i=0;i<5;i++){if((ca[i]===0&&cb[i]>=1)||(cb[i]===0&&ca[i]>=1))bonus+=3}sc+=Math.min(bonus,9);sc=Math.max(72,Math.min(98,sc+(A.R.d[0]+B.R.d[0])%4));
   const G=biz?['천생 동업자','찰떡 파트너','믿을 만한 파트너','역할을 나누면 꽃피는 사이','서로 다른 두 기운']:['천생연분','찰떡궁합','좋은 인연','노력하면 꽃피는 궁합','서로 다른 두 기운'];
-  const grade=sc>=90?G[0]:sc>=80?G[1]:sc>=70?G[2]:sc>=60?G[3]:G[4];
+  const grade=sc>=92?G[0]:sc>=85?G[1]:sc>=78?G[2]:G[3];
   face('meditate');ctl.innerHTML=`<div class="score"><div class="ring" id="ring"><b id="scn">0</b><small>점</small></div><p class="grade" id="grd"></p></div>`;
   await type('자, 이제 두 사람의 궁합 점수를 매겨 보겠네…');
   SFX('dung');for(let v=0;v<=sc;v+=2){$('scn').textContent=v;$('ring').style.setProperty('--p',v);await wait(18)}
   $('scn').textContent=sc;$('ring').style.setProperty('--p',sc);$('grd').textContent=grade;SFX('gong');SFX('sparkle');
   await wait(300);await next();
-  await say(sc>=70?'bless':'comfort',sc>=70?`**${sc}점**, **${grade}**일세! 허허, 좋은 인연을 만났구먼.`:`**${sc}점**, **${grade}**일세. 점수보다 중요한 건 서로를 아는 마음이지. 다름을 알면 길이 보이네.`,true);
+  await say(sc>=85?'bless':'laugh',sc>=85?`**${sc}점**, **${grade}**일세! 허허, 하늘이 맺어 준 인연을 만났구먼.`:`**${sc}점**, **${grade}**일세! 서로 다른 점이 오히려 서로를 채워 주는 인연이지. 마음을 맞춰 갈수록 점수가 더 오르네.`,true);
 
   ctl.innerHTML='';
   await say('meditate',biz?'가만있어 보게… 두 사람이 크게 부딪힐 수 있는 지점과, 2027년 함께 일을 벌이기 좋은 달이 보이네.':'가만있어 보게… 두 사람이 크게 다툴 수 있는 지점과, 2027년 둘이 함께 기운이 열리는 달이 보이네.');
