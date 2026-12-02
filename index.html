@@ -338,7 +338,14 @@ async function openPay(){
     $('mT').textContent='복채 결제';$('payment-method').innerHTML='';$('agreement').innerHTML='';
     $('perr').style.color='#1c1410';
     $('perr').innerHTML='페이앱 결제창으로 넘어가네.<br>결제가 끝나면 나오는 <b style="color:#b3261e">「봉인이 풀린다네」 주소</b>를 꼭 눌러 주게.<br><small>※ 같은 휴대폰·같은 인터넷 앱에서 눌러야 풀이가 열려요</small>';
-    $('doPay').outerHTML='<a class="btn main" id="doPay" href="'+window.PAYAPP_LINK+'" style="width:100%;display:grid;place-items:center;text-decoration:none">1,000원 결제하러 가기</a>';
+    $('perr').innerHTML='① 아래 버튼을 누르면 <b style="color:#b3261e">페이앱 결제창이 새 창</b>으로 열리네.<br>② 결제를 마치면 그 창을 닫고 <b style="color:#b3261e">이 화면으로 돌아와</b> 봉인을 풀게.';
+    $('doPay').outerHTML='<a class="btn main" id="doPay" href="'+window.PAYAPP_LINK+'" target="_blank" rel="noopener" style="width:100%;display:grid;place-items:center;text-decoration:none">1,000원 결제하러 가기</a>';
+    const showDone=()=>{if($('paidBtn'))return;const a=document.createElement('a');a.id='paidBtn';a.className='btn main';a.href='success.html?paid=1';
+      a.style.cssText='width:100%;display:grid;place-items:center;text-decoration:none;margin-top:10px;background:#1f7a4d;box-shadow:inset 0 0 0 3px #1f7a4d,inset 0 0 0 5px #bfe8cf';
+      a.textContent='✅ 결제 마쳤네! 봉인 풀기';$('doPay').after(a);
+      $('perr').innerHTML='결제를 마쳤으면 <b style="color:#1f7a4d">초록 버튼</b>을 눌러 봉인을 풀게!<br><small>아직이면 빨간 버튼으로 결제부터 하게.</small>';SFX('sparkle')};
+    $('doPay').addEventListener('click',()=>{setTimeout(showDone,1500)});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('modal').classList.contains('on')&&$('doPay')&&$('doPay').tagName==='A')showDone()});
     return;
   }
   if(widgets)return;
