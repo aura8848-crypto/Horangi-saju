@@ -407,6 +407,19 @@ $('doPay').onclick=async()=>{
 };
 
 $('enter').onclick=()=>{SFX.unlock();SFX('wind');BGM.start();$('intro').remove();run()};
+// ===== 결제하고 돌아왔는데 화면이 새로 열린 경우(카톡·인스타 안 브라우저 등) → 봉인 바로 보여 주기 =====
+(function resume(){
+  let p=null;try{p=JSON.parse(localStorage.getItem('hr-pending')||'null')}catch(e){}
+  if(!p||!p.at||Date.now()-p.at>3*3600e3)return;
+  if(!(p.mode==='gh'?(p.a&&p.b):(p.P&&p.bd)))return;
+  const who=p.mode==='gh'?`${p.an||''}님 · ${p.bn||''}님 궁합`:`${p.nm||'손님'}님의 2027 신년운세`;
+  const w=document.createElement('div');w.className='resume';
+  w.innerHTML=`<p>💳 결제하고 돌아오셨나요?<br><b>${esc(who)}</b><br>봉인을 꾹 눌러 풀이를 여시게!</p><button type="button" id="sealBtn" class="bigseal" aria-label="봉인 풀기"><span>封</span></button>`;
+  $('enter').before(w);$('enter').textContent='처음부터 새로 보기';$('enter').classList.remove('main');
+  $('sealBtn').onclick=()=>{SFX.unlock();BGM.start();cur=Object.assign({},p);delete cur.at;$('intro').remove();burst()};
+})();
+// 뒤로 가기로 돌아왔을 때(페이지 그대로 복원)도 봉인 보이기
+window.addEventListener('pageshow',e=>{if(e.persisted&&$('modal')&&$('modal').classList.contains('on')&&$('doPay')&&$('doPay').tagName==='A')$('doPay').dispatchEvent(new Event('click'))});
 }
 </script>
 </body>
