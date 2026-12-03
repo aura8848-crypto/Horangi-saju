@@ -140,3 +140,4 @@ footer a{color:var(--gold);margin-right:12px;display:inline-block;min-height:30p
 .card.rv{animation:rvIn .6s ease both}@keyframes rvIn{from{opacity:0;transform:translateY(16px)}}
 .resume{margin:6px auto 14px;padding:14px 12px 16px;border:2px solid #e0b04a;border-radius:14px;background:#1a2440cc;text-align:center}
 .resume p{margin:0 0 12px;color:#fff3d6;font-size:17px;line-height:1.6}.resume b{color:#ffd76a}
+.btn.paid{margin-top:8px;background:#fff8e6;border:2px solid var(--red);color:var(--red);font-weight:700}

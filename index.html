@@ -234,10 +234,11 @@ async function run(){
     <ul class="inside"><li><b>재물·일·인연·건강</b> 2027년 네 가지 운을 하나씩</li><li><b>대운 10년 흐름</b> 지금 지나는 대운의 이야기</li><li><b>12개월 월별 운세</b> 달마다 별점과 한 줄 비책</li><li><b>개운법</b> 용신으로 보는 색·방향·음식·일</li>${A.samjae?'<li><b>삼재 비책</b> 날삼재를 복으로 바꾸는 법</li>':''}</ul>
     <dl class="prod"><dt>상품</dt><dd>2027 신년운세 상세풀이</dd><dt>가격</dt><dd>1,000원</dd><dt>제공</dt><dd>결제 즉시 이 화면에서 열람 (배송 없음)</dd><dt>환불</dt><dd><a href="refund.html">환불정책 보기</a></dd></dl>
     <button class="btn main" id="pay" style="width:100%">1,000원 복채로 봉인 풀기</button>
+    <button class="btn paid" id="paid" type="button" style="width:100%">✅ 이미 결제했어요 · 봉인 풀기</button>
     <button class="link" id="again">처음부터 다시 보기</button></div>
     <p class="note">※ 무등산호랭이 영성쌤은 이야기 속 도사 캐릭터이며, 풀이는 명리학 이론으로 자동 계산됩니다.<br>명리학을 바탕으로 한 참고용 콘텐츠이며, 미래를 단정하거나 보장하지 않습니다.<br>양력 기준, 절기는 평균 날짜로 계산한 간편 만세력입니다.</p>`;
   await type(`허허, 여기서부턴 복채를 받아야 하네~ 커피 한 모금 값, **1,000원**이면 봉인을 풀어 주지.`);
-  $('pay').onclick=openPay;$('again').onclick=()=>location.reload();
+  $('pay').onclick=openPay;$('paid').onclick=paidNow;$('again').onclick=()=>location.reload();
 }
 
 // ===== 궁합 =====
@@ -325,10 +326,11 @@ async function runGh(kind){
     <ul class="inside">${L.map(x=>`<li><b>${x[0]}</b> ${x[1]}</li>`).join('')}</ul>
     <dl class="prod"><dt>상품</dt><dd>${T.n} 궁합 상세풀이</dd><dt>가격</dt><dd>1,000원</dd><dt>제공</dt><dd>결제 즉시 이 화면에서 열람 (배송 없음)</dd><dt>환불</dt><dd><a href="refund.html">환불정책 보기</a></dd></dl>
     <button class="btn main" id="pay" style="width:100%">1,000원 복채로 봉인 풀기</button>
+    <button class="btn paid" id="paid" type="button" style="width:100%">✅ 이미 결제했어요 · 봉인 풀기</button>
     <button class="link" id="again">처음부터 다시 보기</button></div>
     <p class="note">※ 무등산호랭이 영성쌤은 이야기 속 도사 캐릭터이며, 풀이는 명리학 이론으로 자동 계산됩니다.<br>궁합 점수는 재미로 보는 참고 지표이며, 관계를 단정하지 않습니다.</p>`;
   await type(`허허, 여기서부턴 복채를 받아야 하네~ 커피 한 모금 값, **1,000원**이면 봉인을 풀어 주지.`);
-  $('pay').onclick=openPay;$('again').onclick=()=>location.reload();
+  $('pay').onclick=openPay;$('paid').onclick=paidNow;$('again').onclick=()=>location.reload();
 }
 
 // ===== 봉인 해제 연출 + 그 자리에서 풀이 펼치기 =====
@@ -369,6 +371,7 @@ async function reveal(){
   $('scroll').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
+function paidNow(){try{localStorage.setItem('hr-pending',JSON.stringify(Object.assign({at:Date.now()},cur)))}catch(e){}burst()}
 let widgets=null;
 async function openPay(){
   $('modal').classList.add('on');$('perr').textContent='';
@@ -384,7 +387,7 @@ async function openPay(){
       const w=document.createElement('div');w.className='sealwrap';
       w.innerHTML='<button type="button" id="sealBtn" class="bigseal" aria-label="봉인 풀기"><span>封</span></button><p>꾸욱 눌러 봉인을 푸시게</p>';
       $('doPay').after(w);$('sealBtn').onclick=burst;SFX('sparkle')};
-    $('doPay').addEventListener('click',()=>{setTimeout(showDone,1500)});
+    showDone();$('perr').innerHTML='① <b style="color:#b3261e">결제하러 가기</b>로 1,000원 결제<br>② 결제를 마치고 이 화면으로 돌아와 <b style="color:#b3261e">「封」 봉인</b>을 꾹!<br><small>※ 결제 후 화면이 처음으로 돌아갔다면, 다시 보시고 <b>「이미 결제했어요」</b>를 누르세요</small>';
     document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('modal').classList.contains('on')&&$('doPay')&&$('doPay').tagName==='A')showDone()});
     return;
   }
