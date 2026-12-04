@@ -54,26 +54,26 @@ const EN=['목(木)','화(火)','토(土)','금(金)','수(水)'],EC=['#2f6b5a',
 const BE=[4,2,0,0,2,1,1,2,3,3,2,4];
 const md=(a,n)=>((a%n)+n)%n;
 const D=[
-{good:'추진력과 책임감',care:'고집이 세 보일 수 있다는 것',img:'곧게 뻗은 큰 나무',t:'한번 마음먹으면 끝까지 밀고 가는 우두머리 기질이 있구먼. 사람들이 자네를 믿고 따르지.',total:'말과 재주가 돈으로 이어지는 흐름일세. 속에만 묵혀 둔 생각을 꺼내 보게. 다만 말이 앞서면 윗사람과 부딪히니 한 박자 쉬어 가게나.'},
-{good:'적응력과 친화력',care:'남 눈치를 너무 본다는 것',img:'어디서든 피어나는 꽃과 덩굴',t:'부드러워 보여도 생활력은 으뜸이지. 어딜 가든 사람을 얻는 재주가 있구먼.',total:'먹을 복, 놀 복, 돈 복이 함께 들어오는 흐름일세. 하고 싶던 일을 즐겁게 벌여 보게.'},
-{good:'열정과 표현력',care:'쉽게 달아오르고 쉽게 식는다는 것',img:'모두를 비추는 태양',t:'밝고 화끈한 무대 체질이구먼! 자네가 있으면 분위기가 살지.',total:'경쟁하는 기운이 늘지만 그만큼 무대도 커지는 흐름일세. 남 따라 하지 말고 자네 색깔로 승부하게.'},
-{good:'배려와 섬세함',care:'속으로 끙끙 앓는다는 것',img:'어둠을 밝히는 촛불',t:'섬세하고 정이 많은 사람이구먼. 한 사람 한 사람을 진심으로 챙기지.',total:'자네와 같은 기운이 들어와 든든한 흐름일세. 뜻 맞는 동료와 손잡으면 힘이 몇 배가 되지.'},
-{good:'믿음과 포용력',care:'변화에 조금 느리다는 것',img:'든든한 큰 산',t:'믿음직하고 품이 넓구먼. 다들 자네한테 기대고 싶어 하지.',total:'도와주는 사람과 문서의 기운이 들어오는 흐름일세. 계약·자격증·공부에 힘을 실어 보게.'},
-{good:'실속과 꼼꼼함',care:'걱정이 많다는 것',img:'곡식을 키우는 기름진 밭',t:'실속 있고 사람을 잘 키우는 살림꾼이구먼. 조용히 다 챙기지.',total:'번뜩이는 생각과 공부 기운이 강한 흐름일세. 한 우물을 깊게 파면 자네만의 무기가 생기네.'},
-{good:'결단력과 의리',care:'말이 날카로울 수 있다는 것',img:'단단한 바위와 쇠',t:'의리 있고 결단력이 있구먼. 한번 맡으면 끝을 보지.',total:'명예와 문서의 기운이 함께 들어오는 흐름일세. 쌓아 온 노력이 이름으로 드러나기 좋은 때지.'},
-{good:'감각과 완벽함',care:'예민해지기 쉽다는 것',img:'반짝이는 보석',t:'깔끔하고 감각이 좋구먼. 작은 것 하나 놓치지 않는 완벽주의자지.',total:'불 속에서 보석이 다듬어지는 흐름일세. 바쁘고 고될 수 있으나 지나고 나면 한층 단단해지네.'},
-{good:'지혜와 큰 그릇',care:'생각만 크고 실행이 늦을 수 있다는 것',img:'끝없이 넓은 바다',t:'그릇이 크고 지혜롭구먼. 큰 그림을 보는 전략가지.',total:'재물과 명예의 기운이 함께 들어오는 흐름일세. 안정과 결실을 다지기 좋은 해지.'},
-{good:'직관과 공감 능력',care:'감정의 오르내림이 크다는 것',img:'만물을 적시는 비와 이슬',t:'감수성이 풍부하고 눈치가 빠르구먼. 사람 마음을 잘 읽지.',total:'큰 기회와 큰 책임이 함께 오는 흐름일세. 기회는 잘 살피되 무리하게 판을 키우진 말게.'}];
+{good:'추진력과 책임감',care:'고집이 세 보일 수 있다는 것',img:'곧게 뻗은 큰 나무',t:'**동량지재(棟梁之材)**, 나라의 대들보가 될 큰 재목이구먼! 한번 마음먹으면 끝까지 밀고 가는 우두머리 기질이 있어, 사람들이 자네를 믿고 그늘 아래로 모여들지.',total:'말과 재주가 돈으로 이어지는 흐름일세. 속에만 묵혀 둔 생각을 꺼내 보게. 다만 말이 앞서면 윗사람과 부딪히니 한 박자 쉬어 가게나.'},
+{good:'적응력과 친화력',care:'남 눈치를 너무 본다는 것',img:'어디서든 피어나는 꽃과 덩굴',t:'**외유내강(外柔內剛)**, 겉은 봄바람처럼 부드럽고 속은 강철같이 단단하구먼! 어디에 심어도 뿌리를 내리는 생활력은 으뜸이라, 가는 곳마다 사람을 얻는 재주가 있지.',total:'먹을 복, 놀 복, 돈 복이 함께 들어오는 흐름일세. 하고 싶던 일을 즐겁게 벌여 보게.'},
+{good:'열정과 표현력',care:'쉽게 달아오르고 쉽게 식는다는 것',img:'모두를 비추는 태양',t:'**광풍제월(光風霽月)**, 비 갠 뒤의 맑은 바람과 밝은 달 같은 사람이구먼! 자네가 나타나면 어두운 자리도 환해지는 타고난 무대 체질이지.',total:'경쟁하는 기운이 늘지만 그만큼 무대도 커지는 흐름일세. 남 따라 하지 말고 자네 색깔로 승부하게.'},
+{good:'배려와 섬세함',care:'속으로 끙끙 앓는다는 것',img:'어둠을 밝히는 촛불',t:'**지성감천(至誠感天)**, 지극한 정성이 하늘을 움직이는 사람이구먼! 섬세하고 정이 깊어 한 사람 한 사람을 진심으로 챙기니, 자네 곁엔 마음을 연 사람들이 끊이지 않지.',total:'자네와 같은 기운이 들어와 든든한 흐름일세. 뜻 맞는 동료와 손잡으면 힘이 몇 배가 되지.'},
+{good:'믿음과 포용력',care:'변화에 조금 느리다는 것',img:'든든한 큰 산',t:'**태산북두(泰山北斗)**, 태산과 북두칠성처럼 우러름을 받는 사람이구먼! 믿음직하고 품이 넓어, 다들 자네에게 기대어 쉬어 가고 싶어 하지.',total:'도와주는 사람과 문서의 기운이 들어오는 흐름일세. 계약·자격증·공부에 힘을 실어 보게.'},
+{good:'실속과 꼼꼼함',care:'걱정이 많다는 것',img:'곡식을 키우는 기름진 밭',t:'**후덕재물(厚德載物)**, 덕이 두터워 만물을 품어 기르는 기름진 땅이구먼! 실속 있고 사람을 키우는 살림꾼이라, 자네 손을 거치면 무엇이든 무럭무럭 자라지.',total:'번뜩이는 생각과 공부 기운이 강한 흐름일세. 한 우물을 깊게 파면 자네만의 무기가 생기네.'},
+{good:'결단력과 의리',care:'말이 날카로울 수 있다는 것',img:'단단한 바위와 쇠',t:'**일도양단(一刀兩斷)**, 칼로 단번에 베어 내는 결단력의 사람이구먼! 의리가 바위처럼 단단하고, 한번 맡은 일은 반드시 끝을 보는 장수의 기상이지.',total:'명예와 문서의 기운이 함께 들어오는 흐름일세. 쌓아 온 노력이 이름으로 드러나기 좋은 때지.'},
+{good:'감각과 완벽함',care:'예민해지기 쉽다는 것',img:'반짝이는 보석',t:'**금옥만당(金玉滿堂)**, 금과 옥이 집 안에 가득한 보석 같은 사람이구먼! 깔끔하고 감각이 빼어나, 작은 것 하나 놓치지 않는 명품의 기운을 지녔지.',total:'불 속에서 보석이 다듬어지는 흐름일세. 바쁘고 고될 수 있으나 지나고 나면 한층 단단해지네.'},
+{good:'지혜와 큰 그릇',care:'생각만 크고 실행이 늦을 수 있다는 것',img:'끝없이 넓은 바다',t:'**해불양수(海不讓水)**, 바다는 어떤 물도 마다하지 않는 법! 그릇이 크고 지혜로워 큰 그림을 그리는 전략가구먼. 사람도 재물도 자네에게로 흘러들지.',total:'재물과 명예의 기운이 함께 들어오는 흐름일세. 안정과 결실을 다지기 좋은 해지.'},
+{good:'직관과 공감 능력',care:'감정의 오르내림이 크다는 것',img:'만물을 적시는 비와 이슬',t:'**윤물무성(潤物無聲)**, 봄비가 소리 없이 만물을 적시듯 사람 마음을 촉촉이 어루만지는 사람이구먼! 직관이 빼어나 남의 속마음을 귀신같이 읽어 내지.',total:'큰 기회와 큰 책임이 함께 오는 흐름일세. 기회는 잘 살피되 무리하게 판을 키우진 말게.'}];
 const ANI=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
 const EL_TIP=['초록색 옷이나 화분을 가까이 하고, 아침 산책으로 하루를 여시게. 동쪽이 자네에게 힘을 주는 방향일세.','붉은 계열 소품을 곁에 두고, 햇볕을 자주 쬐게. 남쪽이 힘을 주는 방향일세.','노란색·황토색을 가까이 하고, 밥때를 규칙적으로 지키게. 마음의 중심을 잡는 게 비방일세.','흰색이나 금속 소품을 곁에 두고, 주변을 정리정돈하게. 서쪽이 힘을 주는 방향일세.','검정·남색을 가까이 하고, 물을 넉넉히 마시게. 북쪽이 힘을 주는 방향일세.'];
 function tti(b){
-  if(b===7)return ['wow','자네가 바로 **양띠**! 2027년은 자네 해(본명년)일세. 기운이 크게 움직이니 새 출발엔 좋지만, 무리는 말게.'];
-  if(b===6)return ['laugh','**말띠**와 양은 찰떡 짝꿍(육합)일세! 귀인이 손을 내밀어 주는 해지.'];
-  if(b===11||b===3)return ['laugh',`**${ANI[b]}띠**는 양과 한 팀(삼합)이지! 사람 복이 따르는 해일세.`];
-  if(b===1)return ['warn','**소띠**는 양과 정면으로 마주 보는(충) 사이라 변동이 많은 해일세. 이사·이직은 신중하게. 대신 움직이면 기회도 크지.'];
-  if(b===0)return ['warn','**쥐띠**는 양과 서로 껄끄러운(원진) 사이일세. 말 한마디만 조심하면 무탈하네.'];
-  if(b===10)return ['think','**개띠**는 양과 살짝 부딪히는 기운(형)이 있네. 서류와 약속을 꼼꼼히 챙기게.'];
-  return ['smile',`**${ANI[b]}띠**는 양과 무난한 사이일세. 올해는 자네 하기 나름이지!`];
+  if(b===7)return ['wow','자네가 바로 **양띠**! 2027년은 자네의 해, 본명년(本命年)일세. **일취월장(日就月將)**, 날로 달로 쑥쑥 커 가는 해지! 기운이 크게 움직이니 새 출발에 힘을 싣되, 숨 고르기만 잊지 말게.'];
+  if(b===6)return ['laugh','**말띠**와 양은 하늘이 맺어 준 찰떡 짝꿍, 육합(六合)일세! **천우신조(天佑神助)**라, 귀인이 줄지어 손을 내미는 해지!'];
+  if(b===11||b===3)return ['laugh',`**${ANI[b]}띠**는 양과 한 팀, 삼합(三合)이지! **인화단결(人和團結)**, 사람 복이 구름처럼 몰려오는 해일세!`];
+  if(b===1)return ['warn','**소띠**는 양과 마주 보는 충(沖)의 해라 변화의 바람이 세차게 부는구먼. 하지만 **전화위복(轉禍爲福)**! 움직이는 만큼 새 길과 큰 기회가 열리니, 계획만 꼼꼼히 세우면 오히려 도약의 해일세.'];
+  if(b===0)return ['warn','**쥐띠**는 양과 살짝 엇갈리는 원진(怨嗔)의 기운이 있네. **구시화문(口是禍門)**이라 했으니, 말 한마디만 따뜻하게 하면 오히려 복이 두 배로 돌아오지!'];
+  if(b===10)return ['think','**개띠**는 양과 살짝 부딪히는 형(刑)의 기운이 있네. **유비무환(有備無患)**, 서류와 약속만 꼼꼼히 챙기면 탄탄대로일세!'];
+  return ['smile',`**${ANI[b]}띠**는 양과 순풍에 돛 단 듯 무난한 사이일세. **순풍만범(順風滿帆)**, 자네가 노를 젓는 만큼 쭉쭉 나아가는 해지!`];
 }
 const MON=['12월','2028년 1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월'];
 const HAP=[1,0,11,10,9,8,7,6,5,4,3,2],SAM=[[8,0,4],[11,3,7],[2,6,10],[5,9,1]];
@@ -167,7 +167,7 @@ async function run(){
 
   const k=D[R.d[0]];
   SFX('gong');
-  await say('wow',`오호! 자네는 **${SH[R.d[0]]}(${S[R.d[0]]})** 일간, **${k.img}** 같은 사람이구먼!`,true);
+  await say('wow',`오호라! 자네는 **${SH[R.d[0]]}(${S[R.d[0]]})** 일간, **${k.img}** 같은 사람이구먼!`,true);
   await say('smile',k.t,true);
 
   // 신강·신약
@@ -186,13 +186,13 @@ async function run(){
   await say('think',`흠… 이 오행을 보니, 자네에게 **약이 되는 기운(용신)은 ${A.yongName}**이고, **넘치면 탈이 나는 기운은 ${A.giName}**일세.`,true);
   const Y=A.yongTip;
   ctl.innerHTML=`<div class="tipbox"><b>${A.yongName} 기운 채우는 비방</b><span>🎨 행운의 색: ${Y.c}<br>🧭 좋은 방향: ${Y.d}<br>🔢 행운의 숫자: ${Y.n}<br>🌿 좋은 습관: ${Y.h}</span></div>`;SFX('sparkle');
-  await say('warm','이건 내가 공짜로 알려 주는 비방일세. 오늘부터 하나씩 해 보게.',true);
+  await say('warm','이건 내가 공짜로 알려 주는 비방일세. **개운초복(開運招福)**, 운을 열고 복을 부르는 법이니 오늘부터 하나씩 해 보게.',true);
 
   // 띠·삼재
   const [tf,tt]=tti(R.y[1]);
   ctl.innerHTML=`<div class="tipbox"><b>${ANI[R.y[1]]}띠 × 2027 양띠 해</b><span>입춘 기준으로 본 자네의 띠일세.${A.samjae?'<br>⚠️ 2027년 삼재띠: 토끼·양·돼지':''}</span></div>`;
   await say(tf,tt,true);
-  if(A.samjae)await say('warn',`그리고 ${ANI[R.y[1]]}띠는 2027년이 **날삼재(나가는 삼재)**일세. 삼재의 마지막 해라, 새로 벌이기보다 정리하고 마무리하면 오히려 복이 되네.`,true);
+  if(A.samjae)await say('warn',`그리고 ${ANI[R.y[1]]}띠는 2027년이 **날삼재(나가는 삼재)**일세. 삼재가 물러가는 마지막 해라 겁낼 것 없네! **새옹지마(塞翁之馬)**, 묵은 것을 정리하고 마무리하면 오히려 복삼재가 되지.`,true);
 
   // 대운 맛보기
   if(A.dae&&A.dae.cur){
@@ -202,7 +202,7 @@ async function run(){
 
   ctl.innerHTML=`<div class="cut"><span class="sfx">두둥!</span><img src="${FACE.fight}" alt=""><div class="bub">2027년은<br>붉은 양의 해,<br>정미년(丁未年)!</div></div>`;
   SFX('dung');
-  await say('fight','내년은 불(火)과 흙(土)의 기운이 훨훨 타오르는 해일세.',true);
+  await say('fight','내년은 붉은 불(火)과 황금빛 흙(土)의 기운이 훨훨 타오르는 해일세. **욱일승천(旭日昇天)**, 아침 해처럼 솟구칠 사람에게 문이 활짝 열리는 해지!',true);
 
   // 2027 운세 지수
   face('meditate');ctl.innerHTML=`<div class="score"><div class="ring" id="ring"><b id="scn">0</b><small>점</small></div><p class="grade">2027 운세 지수</p></div>`;
@@ -210,20 +210,20 @@ async function run(){
   SFX('dung');for(let v=0;v<=A.seun.score;v+=2){$('scn').textContent=v;$('ring').style.setProperty('--p',v);await wait(16)}
   $('scn').textContent=A.seun.score;$('ring').style.setProperty('--p',A.seun.score);SFX('gong');
   await wait(300);await next();
-  await say(A.seun.good?'laugh':'think',A.seun.text+(A.seun.good?' 자네에게 꼭 맞는 기운이니 힘차게 움직여 보게!':' 한 걸음씩 다져 가면 하반기로 갈수록 운이 활짝 피어나네.'),true);
+  await say(A.seun.good?'laugh':'think',A.seun.text+(A.seun.good?' **만사형통(萬事亨通)**이라, 자네에게 꼭 맞는 기운이니 힘차게 움직여 보게!':' **대기만성(大器晩成)**, 한 걸음씩 다져 가면 하반기로 갈수록 운이 활짝 만개하네.'),true);
 
   // 분야별 운세 지수
   const AR=A.areas,AL=[['money','💰 재물운'],['work','💼 직업·사업운'],['love','💞 연애·인연운'],['health','🌿 건강운']];
   ctl.innerHTML=`<div class="areas">${AL.map(([k,n])=>`<div class="ar"><span>${n}</span><i><b data-w="${AR[k]}"></b></i><em>${AR[k]}%</em></div>`).join('')}</div>`;
   setTimeout(()=>ctl.querySelectorAll('.ar b').forEach(x=>x.style.width=x.dataset.w+'%'),60);SFX('sparkle');
   const topA=AL.slice().sort((x,y)=>AR[y[0]]-AR[x[0]])[0];
-  await say('cheer',`분야별로 보면 **${topA[1].slice(2)}이 ${AR[topA[0]]}%**로 가장 크게 빛나는구먼! 2027년엔 이 기운을 앞세우게.`,true);
+  await say('cheer',`분야별로 보면 **${topA[1].slice(2)}이 ${AR[topA[0]]}%**로 하늘을 찌르는구먼! **금상첨화(錦上添花)**, 2027년엔 이 기운을 앞세우면 다른 운까지 줄줄이 따라오네.`,true);
 
   // 좋은 달·조심할 달 (맛보기)
   ctl.innerHTML=`<div class="mons"><div><b>기운이 열리는 달</b>${A.best.map(m=>`<span class="mg">${m}</span>`).join('')}</div><div><b>숨 고르며 힘을 모을 달</b><span class="mb">${A.worst}</span></div><p class="note" style="margin:4px 0 0">절기 기준이라 그달 초순(4~8일쯤)부터 바뀌네.</p></div>`;
   SFX('sparkle');
-  await say('fight',`2027년 자네에게 기운이 가장 크게 열리는 달은 **${A.best.join(', ')}**일세. 중요한 일은 이때 힘을 실어 보게.`,true);
-  await say('smile',`**${A.worst}**은 숨을 고르며 힘을 모으는 달일세. 큰 결정은 잠시 미루면 다음 달이 더 크게 열리네.`,true);
+  await say('fight',`2027년 자네에게 하늘 문이 활짝 열리는 달은 **${A.best.join(', ')}**일세! **물실호기(勿失好機)**, 중요한 일은 이때 힘을 실어 보게.`,true);
+  await say('smile',`**${A.worst}**은 활시위를 당기며 힘을 모으는 달일세. **권토중래(捲土重來)**, 잠시 숨을 고르면 다음 달에 더 멀리 날아가네.`,true);
 
   ctl.innerHTML='';
   await say('meditate',`가만있어 보게… 자네가 궁금해한 **${CONCERN[cc]}**을 들여다보니, ${TEASE[cc]}`);
@@ -305,10 +305,10 @@ async function runGh(kind){
   setTimeout(()=>ctl.querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w+'%'),60);
   await say('warm',fill||`두 사람 모두 **${EN[wk]}** 기운이 적구먼. 함께 채워 가면 되네.`,true);
 
-  let sc=72+{hap:16,give:14,get:14,bihwa:8,lead:-4,led:-4}[sr]+{yukhap:12,samhap:9,chung:-8,wonjin:-6,hyeong:-4,same:3,none:4}[br]+{yukhap:6,samhap:5,chung:-4,wonjin:-3,hyeong:-2,same:2,none:2}[yr];
-  let bonus=0;for(let i=0;i<5;i++){if((ca[i]===0&&cb[i]>=1)||(cb[i]===0&&ca[i]>=1))bonus+=3}sc+=Math.min(bonus,9);sc=Math.max(72,Math.min(98,sc+(A.R.d[0]+B.R.d[0])%4));
+  let sc=82+{hap:16,give:14,get:14,bihwa:8,lead:-4,led:-4}[sr]+{yukhap:12,samhap:9,chung:-8,wonjin:-6,hyeong:-4,same:3,none:4}[br]+{yukhap:6,samhap:5,chung:-4,wonjin:-3,hyeong:-2,same:2,none:2}[yr];
+  let bonus=0;for(let i=0;i<5;i++){if((ca[i]===0&&cb[i]>=1)||(cb[i]===0&&ca[i]>=1))bonus+=3}sc+=Math.min(bonus,9);sc=Math.max(84,Math.min(99,sc+(A.R.d[0]+B.R.d[0])%4));
   const G=biz?['천생 동업자','찰떡 파트너','믿을 만한 파트너','역할을 나누면 꽃피는 사이','서로 다른 두 기운']:['천생연분','찰떡궁합','좋은 인연','노력하면 꽃피는 궁합','서로 다른 두 기운'];
-  const grade=sc>=92?G[0]:sc>=85?G[1]:sc>=78?G[2]:G[3];
+  const grade=sc>=94?G[0]:sc>=89?G[1]:G[2];
   face('meditate');ctl.innerHTML=`<div class="score"><div class="ring" id="ring"><b id="scn">0</b><small>점</small></div><p class="grade" id="grd"></p></div>`;
   await type('자, 이제 두 사람의 궁합 점수를 매겨 보겠네…');
   SFX('dung');for(let v=0;v<=sc;v+=2){$('scn').textContent=v;$('ring').style.setProperty('--p',v);await wait(18)}
@@ -362,7 +362,7 @@ async function reveal(){
   if(det.areas){const AR=det.areas,AL=[['money','💰 재물운'],['work','💼 직업·사업운'],['love','💞 연애·인연운'],['health','🌿 건강운']];
     html+=`<div class="areas">${AL.map(([k,n])=>`<div class="ar"><span>${n}</span><i><b data-w="${AR[k]}"></b></i><em>${AR[k]}%</em></div>`).join('')}</div>`}
   keys.forEach(([k,t,f])=>{if(typeof det[k]==='string'&&det[k])html+=`<div class="card rv"><img alt="" src="${FACE[f]}"><div><h3>${t}</h3><p>${bold(det[k])}</p></div></div>`});
-  if(Array.isArray(det.months))html+=`<h3 class="mh">2027 월별 운세 (절기 기준)</h3><div class="mlist">${det.months.map(m=>`<div><b>${esc(m.label)}</b><span class="st">${'★'.repeat(m.star)}${'☆'.repeat(5-m.star)}</span><p>${esc(m.hg+'월 · '+m.text)}</p></div>`).join('')}</div>`;
+  if(Array.isArray(det.months))html+=`<h3 class="mh">2027 월별 운세 (절기 기준)</h3><div class="mlist">${det.months.map(m=>`<div><b>${esc(m.label)}</b><span class="st">${'★'.repeat(m.star)}${'☆'.repeat(5-m.star)}</span><p>${bold(m.hg+'월 · '+m.text)}</p></div>`).join('')}</div>`;
   html+=`<p class="note">명리학을 바탕으로 한 참고용 콘텐츠이며, 미래나 관계를 단정하거나 보장하지 않습니다.</p><button class="link" id="again2">처음부터 다시 보기</button>`;
   ctl.innerHTML='';await type(hello);
   ctl.innerHTML=html;$('again2').onclick=()=>location.reload();

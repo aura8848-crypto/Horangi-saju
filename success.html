@@ -70,7 +70,7 @@ job.then(({ok,j})=>{
   KEYS.forEach(([k,title,f])=>{if(!j.detail[k]||typeof j.detail[k]!=='string')return;const c=document.createElement('div');c.className='card';c.innerHTML='<img alt="" src="'+FACE[f]+'"><div><h3></h3><p>'+bold(j.detail[k])+'</p></div>';c.querySelector('h3').textContent=title;box.appendChild(c)});
   if(Array.isArray(j.detail.months)){const h=document.createElement('h3');h.className='mh';h.textContent='2027 월별 운세 (절기 기준)';box.appendChild(h);
     const ml=document.createElement('div');ml.className='mlist';
-    ml.innerHTML=j.detail.months.map(m=>'<div><b>'+esc(m.label)+'</b><span class="st">'+'★'.repeat(m.star)+'☆'.repeat(5-m.star)+'</span><p>'+esc(m.hg+'월 · '+m.text)+'</p></div>').join('');box.appendChild(ml)}
+    ml.innerHTML=j.detail.months.map(m=>'<div><b>'+esc(m.label)+'</b><span class="st">'+'★'.repeat(m.star)+'☆'.repeat(5-m.star)+'</span><p>'+esc(m.hg+'월 · '+m.text).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</p></div>').join('');box.appendChild(ml)}
   const end=document.createElement('p');end.className='note';end.textContent='명리학을 바탕으로 한 참고용 콘텐츠이며, 미래나 관계를 단정하거나 보장하지 않습니다.';box.appendChild(end);
   if(j.receipt){const a=document.createElement('a');a.href=j.receipt;a.className='link';a.style.display='block';a.style.textAlign='center';a.textContent='영수증 보기';box.appendChild(a)}
 })
