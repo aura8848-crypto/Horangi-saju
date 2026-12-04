@@ -15,7 +15,11 @@ async function cmd(...args) {
   return j.result;
 }
 const WEEK = 60 * 60 * 24 * 14;
+const kst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 module.exports = {
+  cmd,
+  kst,
+  incr: async (k, by = 1) => { const v = await cmd('INCRBY', k, by); if (Number(v) === by) await cmd('EXPIRE', k, 60 * 60 * 24 * 180); return v; },
   set: (k, v) => cmd('SET', k, JSON.stringify(v), 'EX', WEEK),
   get: async (k) => { const v = await cmd('GET', k); return v ? JSON.parse(v) : null; },
 };

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>호랭이 사주 · 사장님 통계</title>
+<style>
+:root{--y:#ffd76a;--bg:#0b1430;--card:#16224a;--line:#2a3a6a;--fg:#f4efe2;--mu:#a9b3cf;--ok:#7ddc9a;--red:#ff8a7a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;font-size:15px;line-height:1.5;padding:18px 14px 40px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:24px}h1 small{display:block;font-size:13px;color:var(--mu);font-weight:400;margin-top:4px}
+.tabs{display:flex;gap:6px}.tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:15px}.tabs button.on{background:var(--y);color:#2a1a00;font-weight:800;border-color:var(--y)}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.kpi b{display:block;font-size:28px;color:var(--y)}.kpi span{color:var(--mu);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{margin:0 0 12px;font-size:17px}
+.fun{display:flex;flex-direction:column;gap:8px}.fun .r{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;align-items:center}
+.fun i{display:block;height:22px;border-radius:6px;background:linear-gradient(90deg,#ffd76a,#ff9f5b)}.fun em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.fun small{display:block;color:var(--mu);font-size:12px;grid-column:2/4}
+.tip{border-left:3px solid var(--y);padding:4px 0 4px 12px;margin:8px 0;font-size:14.5px}.tip.bad{border-color:var(--red)}.tip.good{border-color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}th,td{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--mu);font-weight:600}
+.err{color:var(--red)}a{color:var(--y)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🐯 호랭이 사주 사장님 통계<small id="upd">불러오는 중…</small></h1>
+  <div class="tabs"><button data-d="1">오늘</button><button data-d="7" class="on">최근 7일</button><button data-d="30">최근 30일</button></div>
+  <div class="kpi" id="kpi"></div>
+  <div class="card"><h2>손님이 어디서 빠져나가나 (단계별)</h2><div class="fun" id="fun"></div></div>
+  <div class="card"><h2>🧭 사장님 판단 가이드</h2><div id="adv"></div></div>
+  <div class="card"><h2>날짜별 숫자</h2><div style="overflow:auto"><table id="tbl"></table></div></div>
+  <p style="color:#a9b3cf;font-size:12.5px">개인정보 없이 "몇 번 눌렀는지"만 셉니다. 같은 사람이 여러 번 보면 여러 번 셀 수 있어요. 결제·매출은 페이앱 결제 알림 기준이에요.</p>
+</div>
+<script>
+const API='https://horangi-saju.vercel.app/api/stats',K=new URLSearchParams(location.search).get('k')||'';
+let ROWS=[],D=7;
+const $=id=>document.getElementById(id),pct=(a,b)=>b?Math.round(a/b*1000)/10:0,won=n=>n.toLocaleString('ko-KR')+'원';
+function sum(n){const t={};ROWS.slice(0,n).forEach(r=>Object.keys(r).forEach(k=>{if(k!=='day')t[k]=(t[k]||0)+r[k]}));return t}
+function draw(){
+  const t=sum(D),saju=t.mode_saju||0,gh=(t.mode_lover||0)+(t.mode_couple||0)+(t.mode_biz||0);
+  $('kpi').innerHTML=`<div><b>${t.visit||0}</b><span>방문</span></div><div><b>${t.paid||0}건</b><span>결제 · ${won(t.won||0)}</span></div><div><b>${pct(t.paid||0,t.visit||0)}%</b><span>방문 → 결제 전환율</span></div><div><b>${(t.share_card||0)+(t.share_link||0)}</b><span>공유 (카드+링크)</span></div>`;
+  const steps=[['방문',t.visit||0],['시작 버튼',t.start||0],['메뉴 선택',(t.mode_today||0)+saju+gh],['무료풀이 끝까지',(t.free_done||0)+(t.today_done||0)],['결제 버튼',t.pay_click||0],['결제 완료',t.paid||0]];
+  const mx=Math.max(1,...steps.map(s=>s[1]));
+  $('fun').innerHTML=steps.map((s,i)=>`<div class="r"><span>${s[0]}</span><i style="width:${Math.max(2,s[1]/mx*100)}%"></i><em>${s[1]}</em>${i?`<small>앞 단계의 ${pct(s[1],steps[i-1][1])}%가 넘어옴</small>`:''}</div>`).join('');
+  const adv=[];const st=pct(t.start||0,t.visit||0),fd=pct(t.free_done||0,saju),pc=pct(t.pay_click||0,t.free_done||0),pd=pct(t.paid||0,t.pay_click||0);
+  if((t.visit||0)<30)adv.push(['', '아직 숫자가 적어요. 방문이 하루 30명 이상 쌓이면 판단이 정확해져요. 지금은 <b>릴스·DM으로 유입</b>을 늘리는 게 1순위예요.']);
+  if(t.visit>=30&&st<60)adv.push(['bad',`방문한 사람 중 시작 버튼을 누른 사람이 ${st}%예요. <b>첫 화면 문구나 버튼</b>을 더 끌리게 바꿔 볼 때예요.`]);
+  if(saju>=10&&fd<60)adv.push(['bad',`신년운세를 시작한 사람 중 끝까지 본 사람이 ${fd}%예요. <b>무료 풀이가 길어서</b> 중간에 나가는 거라면 단계를 줄여야 해요.`]);
+  if((t.free_done||0)>=10&&pc<15)adv.push(['bad',`무료 풀이를 다 본 사람 중 결제 버튼을 누른 사람이 ${pc}%예요. <b>봉인 앞 궁금증(티저)</b>을 더 세게 만들 때예요.`]);
+  if((t.pay_click||0)>=5&&pd<40)adv.push(['bad',`결제 버튼을 누르고도 결제를 안 끝낸 사람이 많아요(${pd}%만 완료). <b>결제창 단계</b>에 문제가 없는지 직접 해 보세요.`]);
+  if((t.today_done||0)>0)adv.push(['good',`오늘의 운세를 끝까지 본 사람이 ${t.today_done}번이에요. <b>매일 오는 손님</b>이 생기는 신호예요.`]);
+  if((t.share_card||0)+(t.share_link||0)>0)adv.push(['good',`공유를 ${(t.share_card||0)+(t.share_link||0)}번 했어요. 공유 1번은 새 손님 몇 명을 데려와요.`]);
+  if(!adv.length)adv.push(['good','지금 흐름이 좋아요! 이대로 릴스 업로드를 꾸준히 이어 가세요.']);
+  $('adv').innerHTML=adv.map(a=>`<div class="tip ${a[0]}">${a[1]}</div>`).join('');
+  const cols=[['visit','방문'],['start','시작'],['mode_today','오늘'],['mode_saju','신년'],['free_done','무료끝'],['pay_click','결제클릭'],['paid','결제'],['won','매출']];
+  $('tbl').innerHTML=`<tr><th>날짜</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>`+ROWS.slice(0,Math.max(D,7)).map(r=>`<tr><td>${r.day.slice(5)}</td>${cols.map(c=>`<td>${c[0]==='won'?(r.won||0).toLocaleString():r[c[0]]||0}</td>`).join('')}</tr>`).join('');
+}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-d]').forEach(x=>x.classList.remove('on'));b.classList.add('on');D=+b.dataset.d;draw()});
+fetch(API+'?days=30&k='+encodeURIComponent(K),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);ROWS=j.rows;$('upd').textContent='마지막 확인: '+new Date().toLocaleString('ko-KR');draw()}).catch(e=>{$('upd').innerHTML='<span class="err">통계를 못 불러왔어요: '+e.message+'</span>'});
+</script>
+</body>
+</html>

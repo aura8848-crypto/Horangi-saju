@@ -20,6 +20,7 @@ module.exports = async (req, res) => {
     const prev = (await store.get(`order:${order}`)) || {};
     const st = String(d.pay_state);
     if (st === '4' && Number(d.price) === PRICE) {
+      if (prev.status !== 'paid') { const day = store.kst(); await store.incr(`st:${day}:paid`); await store.incr(`st:${day}:won`, PRICE); await store.incr(`st:${day}:paid_${prev.kind || d.var2 || 'saju'}`); }
       await store.set(`order:${order}`, { ...prev, status: 'paid', mul_no: d.mul_no, pay_type: d.pay_type, paid_at: Date.now() });
     } else if (['8', '32', '9', '64', '70', '71'].includes(st)) {
       await store.set(`order:${order}`, { ...prev, status: 'canceled', mul_no: d.mul_no, at: Date.now() });
