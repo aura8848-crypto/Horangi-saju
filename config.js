@@ -17,3 +17,6 @@ window.BIZ = {
   tel: '010-5728-8848',
   email: 'aura8848@gmail.com'
 };
+
+// 봉인 암호(결제완료 메시지에 적힌 암호)의 SHA-256. 암호를 바꾸면 이 값도 바꿔야 해요.
+window.UNLOCK_HASH = 'f978bfe6f24abaf68a75aa7c8714469d372a42b2374b435163d1875153203d39';

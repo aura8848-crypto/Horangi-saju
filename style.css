@@ -141,3 +141,9 @@ footer a{color:var(--gold);margin-right:12px;display:inline-block;min-height:30p
 .resume{margin:6px auto 14px;padding:14px 12px 16px;border:2px solid #e0b04a;border-radius:14px;background:#1a2440cc;text-align:center}
 .resume p{margin:0 0 12px;color:#fff3d6;font-size:17px;line-height:1.6}.resume b{color:#ffd76a}
 .btn.paid{margin-top:8px;background:#fff8e6;border:2px solid var(--red);color:var(--red);font-weight:700}
+.gq{margin:0 0 8px;font-size:15.5px;line-height:1.55}.gq b{color:var(--red)}
+.codein{display:block;width:100%;max-width:300px;margin:0 auto 12px;padding:12px;border:2px solid var(--red);border-radius:10px;font-size:20px;text-align:center;font-family:inherit;background:#fffaf0}
+.gerr{min-height:1.3em;margin:8px 0 0;color:var(--red);font-weight:700;font-size:15px}
+.ghelp{margin:6px 0 0;font-size:12.5px;color:#7a6a50;line-height:1.5}
+.resume .gq,.resume .ghelp{color:#fff3d6}.resume .gq b{color:#ffd76a}.resume .gerr{color:#ffb4a8}
+.shake{animation:shk .4s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
