@@ -2,7 +2,7 @@
 // 개발자센터 > API 키 > 결제위젯 연동 키 의 클라이언트 키를 붙여 넣으세요.
 // 테스트 키는 test_gck_ 로 시작, 심사 통과 후 실제 키는 live_gck_ 로 시작해요.
 // 페이앱 결제링크 (1,000원). 정식 연동 전까지 이걸로 복채를 받아요.
-window.PAYAPP_LINK = 'https://www.payapp.kr/L/z4pgF5';
+window.PAYAPP_LINK = ''; // 예전 결제링크(z4pgF5)는 더 이상 쓰지 않아요. 자동 결제(PAY_API)만 사용
 
 window.TOSS_CLIENT_KEY = '여기에_클라이언트키_붙여넣기';
 
