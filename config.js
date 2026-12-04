@@ -23,4 +23,4 @@ window.UNLOCK_HASH = 'f978bfe6f24abaf68a75aa7c8714469d372a42b2374b435163d1875153
 
 // 자동 결제 확인 서버(Vercel) 주소. 비워 두면 '봉인 암호' 방식으로 동작해요.
 // 예: 'https://horangi-saju.vercel.app'
-window.PAY_API = '';
+window.PAY_API = 'https://horangi-saju.vercel.app';
