@@ -20,3 +20,7 @@ window.BIZ = {
 
 // 봉인 암호(결제완료 메시지에 적힌 암호)의 SHA-256. 암호를 바꾸면 이 값도 바꿔야 해요.
 window.UNLOCK_HASH = 'f978bfe6f24abaf68a75aa7c8714469d372a42b2374b435163d1875153203d39';
+
+// 자동 결제 확인 서버(Vercel) 주소. 비워 두면 '봉인 암호' 방식으로 동작해요.
+// 예: 'https://horangi-saju.vercel.app'
+window.PAY_API = '';

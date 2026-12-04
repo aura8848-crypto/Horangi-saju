@@ -147,3 +147,6 @@ footer a{color:var(--gold);margin-right:12px;display:inline-block;min-height:30p
 .ghelp{margin:6px 0 0;font-size:12.5px;color:#7a6a50;line-height:1.5}
 .resume .gq,.resume .ghelp{color:#fff3d6}.resume .gq b{color:#ffd76a}.resume .gerr{color:#ffb4a8}
 .shake{animation:shk .4s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.phl{display:block;margin:4px 0 6px;font-weight:700;font-size:15px}.phl small{font-weight:400;color:#7a6a50;font-size:12.5px}
+.spin{width:34px;height:34px;margin:4px auto 0;border:4px solid #ffd76a55;border-top-color:#ffd76a;border-radius:50%;animation:spin 1s linear infinite}
+.resume .btn{margin-top:6px}

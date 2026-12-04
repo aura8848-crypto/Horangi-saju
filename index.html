@@ -238,7 +238,7 @@ async function run(){
     <button class="link" id="again">처음부터 다시 보기</button></div>
     <p class="note">※ 무등산호랭이 영성쌤은 이야기 속 도사 캐릭터이며, 풀이는 명리학 이론으로 자동 계산됩니다.<br>명리학을 바탕으로 한 참고용 콘텐츠이며, 미래를 단정하거나 보장하지 않습니다.<br>양력 기준, 절기는 평균 날짜로 계산한 간편 만세력입니다.</p>`;
   await type(`허허, 여기서부턴 복채를 받아야 하네~ 커피 한 모금 값, **1,000원**이면 봉인을 풀어 주지.`);
-  $('pay').onclick=openPay;$('paid').onclick=paidNow;$('again').onclick=()=>location.reload();
+  $('pay').onclick=openPay;$('paid').onclick=paidNow;if(window.PAY_API)$('paid').remove();$('again').onclick=()=>location.reload();
 }
 
 // ===== 궁합 =====
@@ -330,7 +330,7 @@ async function runGh(kind){
     <button class="link" id="again">처음부터 다시 보기</button></div>
     <p class="note">※ 무등산호랭이 영성쌤은 이야기 속 도사 캐릭터이며, 풀이는 명리학 이론으로 자동 계산됩니다.<br>궁합 점수는 재미로 보는 참고 지표이며, 관계를 단정하지 않습니다.</p>`;
   await type(`허허, 여기서부턴 복채를 받아야 하네~ 커피 한 모금 값, **1,000원**이면 봉인을 풀어 주지.`);
-  $('pay').onclick=openPay;$('paid').onclick=paidNow;$('again').onclick=()=>location.reload();
+  $('pay').onclick=openPay;$('paid').onclick=paidNow;if(window.PAY_API)$('paid').remove();$('again').onclick=()=>location.reload();
 }
 
 // ===== 봉인 해제 연출 + 그 자리에서 풀이 펼치기 =====
@@ -397,8 +397,64 @@ function gate(anchor,onOk){
   SFX('sparkle');
 }
 function paidNow(){try{localStorage.setItem('hr-pending',JSON.stringify(Object.assign({at:Date.now()},cur)))}catch(e){}gate($('paid'),burst);$('paid').remove();setTimeout(()=>$('code')&&$('code').focus(),100)}
+
+// ===== 자동 결제 확인 모드 (Vercel 서버 + 페이앱 결제통보) =====
+const API=()=>String(window.PAY_API||'').replace(/\/$/,'');
+const kindOf=()=>cur.mode==='gh'?cur.type:'saju';
+async function payStatus(order){try{const r=await fetch(API()+'/api/status?order='+encodeURIComponent(order),{cache:'no-store'});const j=await r.json();return !!j.paid}catch(e){return false}}
+function takeCredit(){try{const c=JSON.parse(localStorage.getItem('hr-credit')||'null');if(c&&Date.now()-c.at<24*3600e3){localStorage.removeItem('hr-credit');return c}}catch(e){}return null}
+async function openPayAuto(){
+  if(takeCredit()){burst();return}
+  $('modal').classList.add('on');$('mT').textContent='복채 결제';$('agreement').innerHTML='';
+  if($('doPay').tagName!=='BUTTON')$('doPay').outerHTML='<button class="btn main" id="doPay" type="button" style="width:100%">1,000원 결제하러 가기</button>';
+  $('payment-method').innerHTML=`<label class="phl" for="phone">휴대폰 번호 <small>(결제 확인용 · 페이앱으로만 전달)</small></label><input id="phone" class="codein" inputmode="numeric" autocomplete="tel" placeholder="01012345678" maxlength="13">`;
+  $('perr').style.color='#1c1410';
+  $('perr').innerHTML='결제를 마치면 <b style="color:#b3261e">자동으로 이 화면으로 돌아와 봉인이 팡! 풀린다네.</b>';
+  $('doPay').disabled=false;$('doPay').textContent='1,000원 결제하러 가기';
+  $('doPay').onclick=async()=>{
+    const ph=$('phone').value.replace(/\D/g,'');
+    if(!/^01[016789]\d{7,8}$/.test(ph)){$('perr').innerHTML='<b style="color:#b3261e">휴대폰 번호를 확인해 주게.</b>';$('phone').focus();return}
+    $('doPay').disabled=true;$('doPay').textContent='결제창 여는 중…';
+    try{
+      const r=await fetch(API()+'/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:ph,kind:kindOf()})});
+      const j=await r.json();if(!r.ok||!j.payurl)throw new Error(j.error||'결제창을 열지 못했어요');
+      try{localStorage.setItem('hr-pending',JSON.stringify(Object.assign({at:Date.now(),order:j.order},cur)))}catch(e){}
+      location.href=j.payurl;
+    }catch(e){$('doPay').disabled=false;$('doPay').textContent='1,000원 결제하러 가기';$('perr').innerHTML='<b style="color:#b3261e">'+esc(e.message)+'</b><br>잠시 후 다시 눌러 주게.'}
+  };
+  setTimeout(()=>$('phone')&&$('phone').focus(),100);
+}
+async function autoResume(){
+  const q=new URLSearchParams(location.search),qo=(q.get('order')||'').replace(/[^a-zA-Z0-9]/g,'');
+  let p=null;try{p=JSON.parse(localStorage.getItem('hr-pending')||'null')}catch(e){}
+  const order=qo||(p&&p.order);if(!order)return;
+  if(qo)history.replaceState(null,'',location.pathname);
+  const has=p&&p.order===order&&(p.mode==='gh'?(p.a&&p.b):(p.P&&p.bd));
+  if(!has&&!qo)return;
+  if(p&&!qo&&Date.now()-p.at>3*3600e3)return;
+  const w=document.createElement('div');w.className='resume';
+  w.innerHTML=`<p id="rsT">🔮 결제를 확인하고 있네…<br><small>잠시만 기다리시게</small></p><div class="spin" id="rsS"></div>`;
+  $('enter').before(w);$('enter').textContent='처음부터 새로 보기';$('enter').classList.remove('main');
+  let paid=false;for(let i=0;i<30&&!paid;i++){paid=await payStatus(order);if(!paid)await wait(2000)}
+  $('rsS')&&$('rsS').remove();
+  if(!paid){
+    $('rsT').innerHTML='아직 결제 확인이 안 됐네.<br><small>결제를 마쳤다면 잠시 뒤 다시 확인해 보게.<br>문의: 인스타 @youngsung_ssam · 010-5728-8848</small>';
+    const bt=document.createElement('button');bt.className='btn';bt.textContent='🔄 다시 확인';bt.onclick=()=>{w.remove();autoResume.again=order;location.replace(location.pathname+'?order='+order)};w.appendChild(bt);return;
+  }
+  if(has){
+    $('rsT').innerHTML='✨ 결제 확인! 봉인이 풀리네!';SFX('sparkle');
+    await wait(700);SFX.unlock();BGM.start();cur=Object.assign({},p);delete cur.at;delete cur.order;
+    try{localStorage.removeItem('hr-pending')}catch(e){}
+    $('intro').remove();burst();
+  }else{
+    try{localStorage.setItem('hr-credit',JSON.stringify({order,at:Date.now()}))}catch(e){}
+    $('rsT').innerHTML='✨ 결제 확인 완료!<br><small>다른 앱에서 열려 풀이 정보가 없네. <b>처음부터</b> 이름·생일을 넣으면<br>마지막에 봉인이 <b>바로</b> 풀린다네.</small>';
+    $('enter').textContent='영성쌤 뵈러 가기';$('enter').classList.add('main');
+  }
+}
 let widgets=null;
 async function openPay(){
+  if(window.PAY_API)return openPayAuto();
   $('modal').classList.add('on');$('perr').textContent='';
   if(window.PAYAPP_LINK){
     try{localStorage.setItem('hr-pending',JSON.stringify(Object.assign({at:Date.now()},cur)))}catch(e){}
@@ -433,6 +489,7 @@ $('doPay').onclick=async()=>{
 $('enter').onclick=()=>{SFX.unlock();SFX('wind');BGM.start();$('intro').remove();run()};
 // ===== 결제하고 돌아왔는데 화면이 새로 열린 경우(카톡·인스타 안 브라우저 등) → 봉인 바로 보여 주기 =====
 (function resume(){
+  if(window.PAY_API){autoResume();return}
   let p=null;try{p=JSON.parse(localStorage.getItem('hr-pending')||'null')}catch(e){}
   if(!p||!p.at||Date.now()-p.at>3*3600e3)return;
   if(!(p.mode==='gh'?(p.a&&p.b):(p.P&&p.bd)))return;
