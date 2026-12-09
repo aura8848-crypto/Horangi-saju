@@ -529,13 +529,13 @@ async function openPayAuto(){
   if(takeCredit()){burst();return}
   $('modal').classList.add('on');$('mT').textContent='복채 결제';$('agreement').innerHTML='';
   if($('doPay').tagName!=='BUTTON')$('doPay').outerHTML='<button class="btn main" id="doPay" type="button" style="width:100%">1,000원 결제하러 가기</button>';
-  $('payment-method').innerHTML=`<label class="phl" for="phone">휴대폰 번호 <small>(결제 확인용 · 페이앱으로만 전달)</small></label><input id="phone" class="codein" inputmode="numeric" autocomplete="tel" placeholder="01012345678" maxlength="13">`;
+  $('payment-method').innerHTML=`<label class="phl" for="phone">휴대폰 번호 <small>(결제 확인용 · 페이앱으로만 전달)</small></label><input id="phone" class="codein phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" maxlength="13">`;
   $('perr').style.color='#1c1410';
   $('perr').innerHTML='결제를 마치면 <b style="color:#b3261e">자동으로 이 화면으로 돌아와 봉인이 팡! 풀린다네.</b>';
   $('doPay').disabled=false;$('doPay').textContent='1,000원 결제하러 가기';
   $('doPay').onclick=async()=>{
     const ph=$('phone').value.replace(/\D/g,'');
-    if(!/^01[016789]\d{7,8}$/.test(ph)){$('perr').innerHTML='<b style="color:#b3261e">휴대폰 번호를 확인해 주게.</b>';$('phone').focus();return}
+    if(!/^01[016789]\d{7,8}$/.test(ph)){$('perr').innerHTML='<b style="color:#b3261e">휴대폰 번호를 확인해 주게.</b> <small>(예: 010-1234-5678, 숫자 10~11자리)</small>';$('phone').focus();return}
     $('doPay').disabled=true;$('doPay').textContent='결제창 여는 중…';
     try{
       const r=await fetch(API()+'/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:ph,kind:kindOf()})});
@@ -544,6 +544,7 @@ async function openPayAuto(){
       location.href=j.payurl;
     }catch(e){$('doPay').disabled=false;$('doPay').textContent='1,000원 결제하러 가기';$('perr').innerHTML='<b style="color:#b3261e">'+esc(e.message)+'</b><br>잠시 후 다시 눌러 주게.'}
   };
+  $('phone').oninput=()=>{let v=$('phone').value.replace(/\D/g,'');if(v.startsWith('82'))v='0'+v.slice(2);v=v.slice(0,11);$('phone').value=v.length>7?`${v.slice(0,3)}-${v.slice(3,v.length-4)}-${v.slice(-4)}`:v.length>3?`${v.slice(0,3)}-${v.slice(3)}`:v;$('perr').innerHTML=''};
   setTimeout(()=>$('phone')&&$('phone').focus(),100);
 }
 async function autoResume(){

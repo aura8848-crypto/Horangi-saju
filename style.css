@@ -167,3 +167,7 @@ footer a{color:var(--gold);margin-right:12px;display:inline-block;min-height:30p
 .cal button{padding:10px;border-radius:10px;border:2px solid #c9b48a;background:#fffaf0;font:inherit;font-size:16px;color:#5a4630;cursor:pointer}
 .cal button.on{border-color:var(--red);background:var(--red);color:#fff3d6;font-weight:700}
 .leap{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 0;font-size:15px}.leap input{width:20px;height:20px}
+/* 입력 글자가 잘 보이게 */
+.codein{color:#1c1410!important;-webkit-text-fill-color:#1c1410;caret-color:#b3261e}
+.codein::placeholder{color:#a8977a;-webkit-text-fill-color:#a8977a;opacity:1}
+.codein.phone{font-size:24px;letter-spacing:1px;font-variant-numeric:tabular-nums}
