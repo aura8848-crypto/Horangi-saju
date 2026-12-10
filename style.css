@@ -171,3 +171,8 @@ footer a{color:var(--gold);margin-right:12px;display:inline-block;min-height:30p
 .codein{color:#1c1410!important;-webkit-text-fill-color:#1c1410;caret-color:#b3261e}
 .codein::placeholder{color:#a8977a;-webkit-text-fill-color:#a8977a;opacity:1}
 .codein.phone{font-size:24px;letter-spacing:1px;font-variant-numeric:tabular-nums}
+/* 잠긴 미리보기 */
+.locked{border:2px dashed #b3261e;border-radius:14px;padding:12px 14px;background:#fff8ec;display:grid;gap:8px}
+.locked div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+.locked span{display:flex;gap:6px}.locked i{font-style:normal;padding:2px 8px;border-radius:6px;background:#e8dcc4;color:transparent;text-shadow:0 0 8px #7a5a2e;filter:blur(1.2px);user-select:none}
+.locked p{margin:2px 0 0;text-align:center;color:#b3261e;font-weight:700;font-size:14px}

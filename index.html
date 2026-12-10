@@ -296,60 +296,33 @@ async function runSaju(){
   SFX('gong');
   await say('wow',`오호라! 자네는 **${SH[R.d[0]]}(${S[R.d[0]]})** 일간, **${k.img}** 같은 사람이구먼! ${k.t}`,true);
 
-  // 신강·신약
-  ctl.innerHTML=`<div class="tipbox"><b>나를 돕는 기운 ${A.help}%</b><div class="meter"><i style="width:${A.help}%"></i></div><span>${A.strength==='strong'?'신강(身強) — 기운이 넉넉한 사주':A.strength==='weak'?'신약(身弱) — 기운이 섬세한 사주':'중화(中和) — 기운이 고른 사주'}</span></div>`;
-  await say('think',A.strengthText,true);
-  // 십신
-  ctl.innerHTML=`<div class="gods">${A.groupNames.map((n,i)=>`<div class="${i===A.strongG?'hot':A.groupCnt[i]===0?'zero':''}"><b>${n}</b><span>${A.groupCnt[i]}</span></div>`).join('')}</div><p class="note" style="margin:4px 0 0">비겁=나·동료 · 식상=재주 · 재성=재물 · 관성=명예 · 인성=배움</p>`;
-  await say('cheer',`자네 사주에서 가장 센 기운은 **${A.groupNames[A.strongG]}**일세. ${A.strongText}${A.zeroText?' '+A.zeroText:''}`,true);
-
-  // 오행
-  const cnt=A.el,tot=cnt.reduce((a,b)=>a+b,0);
-  ctl.innerHTML=`<div class="bars">${cnt.map((c,i)=>`<div class="bar"><span style="color:${EC[i]}">${EN[i]}</span><i><b style="width:0;background:${EC[i]}" data-w="${c/tot*100}"></b></i><span>${c}</span></div>`).join('')}</div>`;
-  setTimeout(()=>ctl.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%'),60);
-  // 용신 (무료 비방)
-  const Y=A.yongTip;
-  ctl.innerHTML=`<div class="tipbox"><b>${A.yongName} 기운 채우는 비방</b><span>🎨 행운의 색: ${Y.c}<br>🧭 좋은 방향: ${Y.d}<br>🔢 행운의 숫자: ${Y.n}<br>🌿 좋은 습관: ${Y.h}</span></div>`;SFX('sparkle');
-  await say('warm',`자네에게 **약이 되는 기운(용신)은 ${A.yongName}**, **넘치면 탈이 나는 기운은 ${A.giName}**일세. 이건 공짜로 주는 **개운초복(開運招福)** 비방이니 오늘부터 하나씩 해 보게.`,true);
-
-  // 띠·삼재
-  const [tf,tt]=tti(R.y[1]);
-  ctl.innerHTML=`<div class="tipbox"><b>${ANI[R.y[1]]}띠 × 2027 양띠 해</b><span>입춘 기준으로 본 자네의 띠일세.${A.samjae?'<br>⚠️ 2027년 삼재띠: 토끼·양·돼지':''}</span></div>`;
-  await say(tf,tt+(A.samjae?` 그리고 2027년은 **날삼재(나가는 삼재)**인데, 물러가는 마지막 해라 겁낼 것 없네! **새옹지마(塞翁之馬)**, 정리하고 마무리하면 오히려 복삼재가 되지.`:''),true);
-
-  // 대운 맛보기
-  if(A.dae&&A.dae.cur){
-    ctl.innerHTML=`<div class="daeun">${A.dae.list.slice(0,8).map(x=>`<div class="${A.dae.cur&&x.age===A.dae.cur.age?'now':''}"><small>${x.age}세</small><b>${x.hg}</b><small>${x.god}</small></div>`).join('')}</div>`;
-    await say('meditate',`그리고 자네는 지금 **${A.dae.cur.age}세부터 시작된 ${A.dae.cur.hg} 대운**을 지나고 있구먼. 10년마다 바뀌는 큰 흐름이지… 이 10년의 이야기는 따로 풀어 주겠네.`,true);
-  }
-
   // 2027 운세 지수
   face('meditate');ctl.innerHTML=`<div class="score"><div class="ring" id="ring"><b id="scn">0</b><small>점</small></div><p class="grade">2027 운세 지수</p></div>`;
   await type('2027년은 붉은 양의 해, **정미년(丁未年)**! 자네의 운세 지수를 짚어 보겠네…');
   SFX('dung');for(let v=0;v<=A.seun.score;v+=2){$('scn').textContent=v;$('ring').style.setProperty('--p',v);await wait(16)}
   $('scn').textContent=A.seun.score;$('ring').style.setProperty('--p',A.seun.score);SFX('gong');
   await wait(300);await next();
-  await say(A.seun.good?'laugh':'think',A.seun.text+(A.seun.good?' **만사형통(萬事亨通)**이라, 자네에게 꼭 맞는 기운이니 힘차게 움직여 보게!':' **대기만성(大器晩成)**, 한 걸음씩 다져 가면 하반기로 갈수록 운이 활짝 만개하네.'),true);
+  const s1=A.seun.text.split(/(?<=[.!])\s/)[0];
+  await say(A.seun.good?'laugh':'think',`**${A.seun.score}점**이라… ${s1} 그런데 이 기운이 자네에게 무엇을 몰고 오는지가 진짜 핵심인데…`,true);
 
   // 분야별 운세 지수
   const AR=A.areas,AL=[['money','💰 재물운'],['work','💼 직업·사업운'],['love','💞 연애·인연운'],['health','🌿 건강운']];
   ctl.innerHTML=`<div class="areas">${AL.map(([k,n])=>`<div class="ar"><span>${n}</span><i><b data-w="${AR[k]}"></b></i><em>${AR[k]}%</em></div>`).join('')}</div>`;
   setTimeout(()=>ctl.querySelectorAll('.ar b').forEach(x=>x.style.width=x.dataset.w+'%'),60);SFX('sparkle');
   const topA=AL.slice().sort((x,y)=>AR[y[0]]-AR[x[0]])[0];
-  await say('cheer',`분야별로 보면 **${topA[1].slice(2)}이 ${AR[topA[0]]}%**로 하늘을 찌르는구먼! **금상첨화(錦上添花)**, 2027년엔 이 기운을 앞세우면 다른 운까지 줄줄이 따라오네.`,true);
+  await say('cheer',`분야별로는 **${topA[1].slice(2)}이 ${AR[topA[0]]}%**로 가장 높구먼! 이 숫자가 어디서 나왔는지, 어떻게 써먹는지는… 허허.`,true);
 
-  // 좋은 달·조심할 달 (맛보기)
-  ctl.innerHTML=`<div class="mons"><div><b>기운이 열리는 달</b>${A.best.map(m=>`<span class="mg">${m}</span>`).join('')}</div><div><b>숨 고르며 힘을 모을 달</b><span class="mb">${A.worst}</span></div><p class="note" style="margin:4px 0 0">절기 기준이라 그달 초순(4~8일쯤)부터 바뀌네.</p></div>`;
-  SFX('sparkle');
-  await say('fight',`2027년 하늘 문이 활짝 열리는 달은 **${A.best.join(', ')}**일세! **물실호기(勿失好機)**, 중요한 일은 이때 힘을 싣게. **${A.worst}**은 활시위를 당기며 힘을 모으는 달이니 숨만 고르면 되네.`,true);
-
+  // 잠긴 미리보기 (결제 전엔 가림)
+  ctl.innerHTML=`<div class="locked"><div><b>🌟 2027 대박 기회의 달</b><span>${A.best.map(()=>'<i>?월</i>').join('')}</span></div><div><b>⚠️ 꼭 조심해야 할 달</b><span><i>?월</i></span></div><div><b>💰 재물이 들어오는 길</b><span><i>■■■■ ■■ ■■■</i></span></div><div><b>💞 인연이 닿는 시기</b><span><i>■■월 ■■■</i></span></div><p>🔒 봉인된 풀이 · 상세풀이에서 공개</p></div>`;
+  SFX('dung');
+  await say('meditate',`그리고… 자네 2027년에 **반드시 잡아야 할 기회의 달 ${A.best.length}개**와, **꼭 조심해야 할 달 하나**가 또렷이 보이네. 그 달이 언제냐 하면…`,true);
   SHARE={title:'2027 신년운세',name:`${nm}님의 정미년`,score:A.seun.score,grade:'2027 운세 지수',idiom:firstIdiom(A.seun.text),line:`분야별로는 ${topA[1].slice(2)}이 ${AR[topA[0]]}%로 가장 빛나는 해!`,face:'bless'};
   ctl.innerHTML='';
-  await say('meditate',`가만있어 보게… 자네가 궁금해한 **${CONCERN[cc]}**을 들여다보니, ${TEASE[cc]} 이건 50년 내공으로도 아무에게나 풀어 주지 않는 대목이라네.`);
+  await say('warn',`쉿! 여기서부턴 천기누설(天機漏洩)일세. 자네가 궁금해한 **${CONCERN[cc]}**… ${TEASE[cc]} 이건 50년 내공으로도 아무에게나 풀어 주지 않는 대목이라네.`);
   face('play');SFX('sparkle');
   ctl.innerHTML=`<div class="seal"><span class="stamp" aria-hidden="true">封</span>
     <p class="sealt">영성쌤의 <b>50년 내공</b>이 담긴<br>2027 상세풀이</p>
-    <ul class="inside"><li><b>재물·일·인연·건강</b> 2027년 네 가지 운을 하나씩</li><li><b>대운 10년 흐름</b> 지금 지나는 대운의 이야기</li><li><b>12개월 월별 운세</b> 달마다 별점과 한 줄 비책</li><li><b>개운법</b> 용신으로 보는 색·방향·음식·일</li><li><b>적성·천직</b> 자네가 가장 빛나는 일</li><li><b>귀인의 띠</b> 손잡아야 할 띠, 조심할 띠</li><li><b>행운 아이템 처방</b> 지갑 색·행운 요일·곁에 둘 물건</li>${A.samjae?'<li><b>삼재 비책</b> 날삼재를 복으로 바꾸는 법</li>':''}</ul>
+    <ul class="inside"><li><b>기회의 달·조심할 달</b> 12달 별점과 날짜별 비책</li><li><b>재물·일·인연·건강</b> 2027년 네 가지 운을 하나씩</li><li><b>타고난 기질·신강신약</b> 내 사주의 힘과 십신</li><li><b>용신 개운법</b> 운을 여는 색·방향·숫자·습관</li><li><b>띠·삼재 비책</b> 2027 양띠 해와 나의 관계</li><li><b>대운 10년 흐름</b> 지금 지나는 큰 운</li><li><b>적성·귀인의 띠·행운 아이템</b> 천직과 귀인, 지갑 색</li></ul>
     <dl class="prod"><dt>상품</dt><dd>2027 신년운세 상세풀이</dd><dt>가격</dt><dd>1,000원</dd><dt>제공</dt><dd>결제 즉시 이 화면에서 열람 (배송 없음)</dd><dt>환불</dt><dd><a href="refund.html">환불정책 보기</a></dd></dl>
     <button class="btn main" id="pay" style="width:100%">1,000원 복채로 봉인 풀기</button>
     <button class="btn paid" id="paid" type="button" style="width:100%">🔑 결제했어요 · 암호로 봉인 풀기</button>
@@ -408,20 +381,13 @@ async function runGh(kind){
 
   const br=brRel(A.R.d[1],B.R.d[1]);
   const BR={yukhap:['cheer','짝을 이루는 **육합**일세! 함께 지내기 편한 사이지.'],samhap:['cheer','한 팀을 이루는 **삼합**일세! 같이 꿈을 꾸면 힘이 커지네.'],chung:['warn','서로 마주 보는 **충**이 있구먼. 다르기에 끌리지만 조율이 필요하네.'],wonjin:['warn','**원진**이 살짝 있구먼. 서운함만 쌓지 않으면 되네.'],hyeong:['think','**형**이 살짝 있네. 약속을 잘 챙기면 문제없지.'],same:['smile','같은 기운이라 서로 닮았구먼.'],none:['smile','무난한 사이일세. 두 사람 하기 나름이지.']}[br];
-  ctl.innerHTML=`<div class="tipbox"><b>${T.seat} · ${BH[A.R.d[1]]} × ${BH[B.R.d[1]]}</b><span>일주 아래 글자는 ${biz?'일하는 방식과 운영':'배우자와 생활'}을 보는 자리일세.</span></div>`;
-  await say(BR[0],`두 사람의 **${T.seat}**는 `+BR[1],true);
 
   const yr=brRel(A.R.y[1],B.R.y[1]);
   const YP={yukhap:'찰떡 짝꿍(육합)일세!',samhap:'한 팀(삼합)일세!',chung:'정면으로 마주 보는(충) 사이라 밀고 당기는 맛이 있지.',wonjin:'살짝 껄끄러운(원진) 사이지만 말 한마디면 풀리네.',hyeong:'살짝 부딪히는(형) 기운이 있으니 약속을 잘 지키게.',same:'같은 띠라 서로를 잘 알지.',none:'무난한 사이일세.'}[yr];
-  ctl.innerHTML=`<div class="tipbox"><b>${ANI[A.R.y[1]]}띠 × ${ANI[B.R.y[1]]}띠</b><span>입춘 기준으로 본 두 사람의 띠일세.</span></div>`;
-  await say(['yukhap','samhap','same'].includes(yr)?'laugh':(yr==='none'?'smile':'think'),`띠로 보면 **${ANI[A.R.y[1]]}띠**와 **${ANI[B.R.y[1]]}띠**, ${YP}`,true);
 
   const ca=cnt5(A.R),cb=cnt5(B.R);
   let fill=null;for(let i=0;i<5;i++){if(ca[i]===0&&cb[i]>0){fill=`**${a}**님에게 없는 **${EN[i]}** 기운을 **${b}**님이 채워 주는구먼. 서로에게 꼭 필요한 사람이야.`;break}if(cb[i]===0&&ca[i]>0){fill=`**${b}**님에게 없는 **${EN[i]}** 기운을 **${a}**님이 채워 주는구먼. 서로에게 꼭 필요한 사람이야.`;break}}
   const sum=ca.map((v,i)=>v+cb[i]),wk=sum.indexOf(Math.min(...sum));
-  ctl.innerHTML=`<div class="bars">${sum.map((c,i)=>`<div class="bar"><span style="color:${EC[i]}">${EN[i]}</span><i><b style="width:0;background:${EC[i]}" data-w="${c/sum.reduce((x,y)=>x+y,0)*100}"></b></i><span>${c}</span></div>`).join('')}</div><p class="note" style="margin:4px 0 0">두 사람 오행을 합친 모습</p>`;
-  setTimeout(()=>ctl.querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w+'%'),60);
-  await say('warm',fill||`두 사람 모두 **${EN[wk]}** 기운이 적구먼. 함께 채워 가면 되네.`,true);
 
   let sc=82+{hap:16,give:14,get:14,bihwa:8,lead:-4,led:-4}[sr]+{yukhap:12,samhap:9,chung:-8,wonjin:-6,hyeong:-4,same:3,none:4}[br]+{yukhap:6,samhap:5,chung:-4,wonjin:-3,hyeong:-2,same:2,none:2}[yr];
   let bonus=0;for(let i=0;i<5;i++){if((ca[i]===0&&cb[i]>=1)||(cb[i]===0&&ca[i]>=1))bonus+=3}sc+=Math.min(bonus,9);sc=Math.max(84,Math.min(99,sc+(A.R.d[0]+B.R.d[0])%4));
@@ -435,9 +401,9 @@ async function runGh(kind){
   await wait(300);await next();
   await say(sc>=85?'bless':'laugh',sc>=85?`**${sc}점**, **${grade}**일세! 허허, 하늘이 맺어 준 인연을 만났구먼.`:`**${sc}점**, **${grade}**일세! 서로 다른 점이 오히려 서로를 채워 주는 인연이지. 마음을 맞춰 갈수록 점수가 더 오르네.`,true);
 
-  ctl.innerHTML='';
-  await say('meditate',biz?'가만있어 보게… 두 사람이 크게 부딪힐 수 있는 지점과, 2027년 함께 일을 벌이기 좋은 달이 보이네.':'가만있어 보게… 두 사람이 크게 다툴 수 있는 지점과, 2027년 둘이 함께 기운이 열리는 달이 보이네.');
-  await say('warn','이건 두 사람만 알아야 할 이야기라네. 아무에게나 풀어 주지 않지.');
+  ctl.innerHTML=`<div class="locked"><div><b>${biz?'🤝 누가 앞장서야 하나':'💞 두 사람의 사랑 방식'}</b><span><i>■■■■ ■■</i></span></div><div><b>${biz?'⚡ 금이 가는 지점':'⚡ 크게 다투는 이유'}</b><span><i>■■■ ■■■■</i></span></div><div><b>${biz?'💰 돈·운영 궁합':'🏠 생활 궁합'}</b><span><i>■■■■</i></span></div><div><b>📅 2027 함께하면 좋은 달</b><span><i>?월</i><i>?월</i></span></div><p>🔒 봉인된 풀이 · 상세풀이에서 공개</p></div>`;
+  SFX('dung');
+  await say('warn',biz?'그런데… 두 사람이 **크게 부딪힐 지점**과 **함께 돈을 벌 달**이 또렷이 보이네. 쉿! 이건 천기누설(天機漏洩)이라 두 사람만 알아야 하네.':'그런데… 두 사람이 **크게 다툴 수 있는 지점**과 **사랑이 깊어지는 달**이 또렷이 보이네. 쉿! 이건 천기누설(天機漏洩)이라 두 사람만 알아야 하네.',true);
   face('play');SFX('sparkle');
   const L=biz?[['함께 일하는 방식','누가 앞장서고 누가 받칠지'],['금이 가는 지점','다툼이 생기는 진짜 이유'],['돈·운영 궁합','돈 관리와 일 처리 방식'],['함께 번창하는 비방','둘에게 모자란 기운 채우기'],['2027 좋은 달','함께 일 벌이기 좋은 달']]:[['사랑 방식','누가 주고 누가 받는 사랑인지'],['다툼이 생기는 지점','싸움의 진짜 씨앗'],['생활 궁합','함께 사는 데 맞는 점·안 맞는 점'],['오래가는 비방','둘에게 모자란 기운 채우기'],['2027 좋은 달','둘이 함께 기운이 열리는 달']];
   ctl.innerHTML=`<div class="seal"><span class="stamp" aria-hidden="true">封</span>
@@ -475,7 +441,12 @@ async function reveal(){
             :[['love','두 사람의 사랑 방식','warm'],['fight','더 깊어지는 비결','warn'],['life','생활 궁합','think'],['tip','오래가는 비방','cheer'],['months','2027 좋은 달','bless']];
     hello=`**${cur.an}**님과 **${cur.bn}**님, 복채 잘 받았네! 봉인이 풀렸으니 두 사람의 인연을 낱낱이 풀어 주지.`;
   }else{det=SAJU.detail(cur.P,cur.g,cur.bd);
-    keys=[['money','재물운 財','cheer'],['work','일·사업운 業','fight'],['love','인연운 緣','warm'],['health','건강운 康','warn'],['dae','대운 10년 흐름','meditate'],['tip','개운법 (용신 비방)','bless'],['talent','적성·천직 才','think'],['gwiin','귀인의 띠 人','laugh'],['items','행운 아이템 처방 福','play'],['samjae','삼재 비책','comfort']];
+    try{const A=SAJU.analyze(cur.P,cur.g,cur.bd);
+      det.nature=`나를 돕는 기운 **${A.help}%**, ${A.strength==='strong'?'신강(身強)':A.strength==='weak'?'신약(身弱)':'중화(中和)'} 사주일세. `+A.strengthText+` 가장 센 기운은 **${A.groupNames[A.strongG]}**. `+A.strongText+(A.zeroText?' '+A.zeroText:'');
+      const tt=tti(cur.P[1]);det.tti=tt[1]+(A.samjae?' 2027년은 **날삼재(나가는 삼재)**인데, 물러가는 마지막 해라 겁낼 것 없네! **새옹지마(塞翁之馬)**, 정리하고 마무리하면 오히려 복삼재가 되지.':'');
+      if(A.best&&A.worst)det.bestm=`2027년 **대박 기회의 달은 ${A.best.join(', ')}**일세! **물실호기(勿失好機)**, 중요한 계약·고백·도전은 이때 힘을 싣게. **꼭 조심해야 할 달은 ${A.worst}**이니, 큰돈과 큰 결정은 잠시 미루고 숨을 고르게.`;
+    }catch(e){}
+    keys=[['bestm','기회의 달·조심할 달 時','fight'],['nature','타고난 기질 性','wow'],['money','재물운 財','cheer'],['work','일·사업운 業','fight'],['love','인연운 緣','warm'],['health','건강운 康','warn'],['dae','대운 10년 흐름','meditate'],['tip','개운법 (용신 비방)','bless'],['tti','띠·삼재 비책','smile'],['talent','적성·천직 才','think'],['gwiin','귀인의 띠 人','laugh'],['items','행운 아이템 처방 福','play']];
     if(cur.concern&&cur.concern!=='all')keys.sort((x,y)=>(y[0]===cur.concern)-(x[0]===cur.concern));
     hello=`**${cur.nm}**, 복채 잘 받았네! 봉인이 풀렸으니 자네의 2027년을 낱낱이 풀어 주지.`;}
   try{localStorage.setItem('hr-pending',JSON.stringify(Object.assign({at:Date.now()},cur)))}catch(e){}
